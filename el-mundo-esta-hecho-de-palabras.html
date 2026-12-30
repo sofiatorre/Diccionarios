@@ -1,0 +1,3613 @@
+<!DOCTYPE html>
+<html lang="es-UY">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El mundo está hecho de palabras — REA EDYTIC</title>
+  <style>
+    :root {
+      --azul-edytic: #0F458A;
+      --azul-oscuro: #092E5D;
+      --azul-claro: #EAF1FA;
+      --naranja-edytic: #FF9027;
+      --naranja-claro: #FFF4E8;
+      --fondo-pagina: #F7F9FC;
+      --superficie: #FFFFFF;
+      --texto-principal: #1A2433;
+      --texto-secundario: #4B5A6E;
+      --borde-suave: #D6E0EC;
+      --exito-bg: #EDF7F1;
+      --exito-borde: #1E7E4B;
+      --exito-texto: #145A34;
+      --aviso-bg: #FFF8EB;
+      --aviso-borde: #D97706;
+      --aviso-texto: #854D0E;
+      --error-bg: #FDF2F2;
+      --error-borde: #B91C1C;
+      --error-texto: #7F1D1D;
+      --sombra: 0 4px 18px rgba(15, 69, 138, 0.08);
+      --radio: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--fondo-pagina);
+      color: var(--texto-principal);
+      line-height: 1.6;
+      font-size: 16px;
+    }
+
+    a {
+      color: var(--azul-edytic);
+      font-weight: 600;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid var(--naranja-edytic);
+      outline-offset: 2px;
+    }
+
+    /* Encabezado institucional EDYTIC */
+    .topbar {
+      background-color: var(--superficie);
+      border-bottom: 3px solid var(--azul-edytic);
+      padding: 12px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 10px rgba(15, 69, 138, 0.06);
+    }
+
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Soporte de dos franjas (~59% azul arriba, ~41% blanco abajo) para el logo PNG 1080:354 */
+    .logo-franjas {
+      display: inline-block;
+      width: 240px;
+      max-width: 100%;
+      aspect-ratio: 1080 / 354;
+      background: linear-gradient(
+        to bottom,
+        #0F458A 0%,
+        #0F458A 59%,
+        #FFFFFF 59%,
+        #FFFFFF 100%
+      );
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--borde-suave);
+      flex-shrink: 0;
+    }
+
+    .logo-franjas img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .logo-franjas.discreto {
+      width: 190px;
+    }
+
+    .progreso-box {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 210px;
+      flex: 1;
+      max-width: 340px;
+    }
+
+    .progreso-texto {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--azul-edytic);
+    }
+
+    .barra-progreso {
+      width: 100%;
+      height: 10px;
+      background-color: var(--azul-claro);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--borde-suave);
+    }
+
+    .barra-progreso-relleno {
+      height: 100%;
+      background-color: var(--naranja-edytic);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    /* Barra de navegación e índice */
+    .nav-strip {
+      background-color: var(--azul-claro);
+      border-bottom: 1px solid var(--borde-suave);
+      padding: 10px 18px;
+    }
+
+    .nav-strip-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .nav-botones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .indice-rapido {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+    }
+
+    .indice-rapido label {
+      font-weight: 600;
+      color: var(--azul-edytic);
+    }
+
+    select,
+    input[type="text"],
+    textarea {
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--texto-principal);
+      background-color: var(--superficie);
+      border: 1.5px solid #9FB3C8;
+      border-radius: 8px;
+      padding: 10px 12px;
+      width: 100%;
+    }
+
+    select {
+      width: auto;
+      min-width: 210px;
+      padding: 7px 10px;
+      font-size: 0.92rem;
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    textarea.amplio {
+      min-height: 210px;
+    }
+
+    /* Botones */
+    button {
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border-radius: 8px;
+      padding: 10px 16px;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primario {
+      background-color: var(--azul-edytic);
+      color: #FFFFFF;
+      border-color: var(--azul-edytic);
+    }
+
+    .btn-primario:hover:not(:disabled) {
+      background-color: var(--azul-oscuro);
+    }
+
+    .btn-acento {
+      background-color: var(--naranja-edytic);
+      color: var(--texto-principal);
+      border-color: #E07814;
+    }
+
+    .btn-acento:hover:not(:disabled) {
+      background-color: #F28218;
+    }
+
+    .btn-secundario {
+      background-color: var(--superficie);
+      color: var(--azul-edytic);
+      border-color: var(--azul-edytic);
+    }
+
+    .btn-secundario:hover:not(:disabled) {
+      background-color: var(--azul-claro);
+    }
+
+    .btn-suave {
+      background-color: #EEF2F7;
+      color: var(--texto-principal);
+      border-color: #C5D1E0;
+    }
+
+    .btn-suave:hover:not(:disabled) {
+      background-color: #E1E8F0;
+    }
+
+    .acciones-fila {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+      align-items: center;
+    }
+
+    /* Contenedor principal */
+    main {
+      max-width: 980px;
+      margin: 24px auto 48px;
+      padding: 0 18px;
+    }
+
+    .aviso-sesion {
+      background-color: var(--naranja-claro);
+      border-left: 5px solid var(--naranja-edytic);
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      font-size: 0.95rem;
+      color: var(--texto-principal);
+    }
+
+    .tarjeta {
+      background-color: var(--superficie);
+      border: 1px solid var(--borde-suave);
+      border-radius: var(--radio);
+      padding: 24px;
+      box-shadow: var(--sombra);
+      margin-bottom: 20px;
+    }
+
+    .tarjeta-sub {
+      background-color: #FAFBFD;
+      border: 1px solid var(--borde-suave);
+      border-radius: 10px;
+      padding: 18px;
+      margin-top: 16px;
+    }
+
+    .titulo-pantalla {
+      margin: 0 0 8px;
+      color: var(--azul-edytic);
+      font-size: 1.75rem;
+      line-height: 1.25;
+    }
+
+    .subtitulo-pantalla {
+      margin: 0 0 16px;
+      color: var(--texto-secundario);
+      font-size: 1.08rem;
+      font-weight: 500;
+    }
+
+    h2.bloque-titulo {
+      color: var(--azul-edytic);
+      font-size: 1.25rem;
+      margin: 24px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--azul-claro);
+    }
+
+    h3.sub-titulo {
+      color: var(--azul-oscuro);
+      font-size: 1.08rem;
+      margin: 16px 0 8px;
+    }
+
+    /* Galería de 4 diccionarios en Inicio */
+    .galeria-obras {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin: 18px 0 22px;
+    }
+
+    @media (max-width: 680px) {
+      .galeria-obras {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .obra-card {
+      border: 1px solid var(--borde-suave);
+      border-radius: 10px;
+      padding: 16px;
+      background-color: var(--superficie);
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .obra-icono {
+      width: 64px;
+      height: 64px;
+      flex-shrink: 0;
+      border-radius: 8px;
+      background-color: var(--azul-claro);
+      border: 1px solid var(--borde-suave);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .obra-titulo {
+      margin: 0 0 4px;
+      font-size: 1rem;
+      color: var(--azul-edytic);
+    }
+
+    .obra-desc {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--texto-secundario);
+    }
+
+    /* Cabecera de obra en actividades 3, 4, 5, 6 y 7 */
+    .cabecera-obra {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      background-color: var(--azul-claro);
+      border: 1px solid var(--borde-suave);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .cabecera-obra.pequena .obra-icono-grande {
+      width: 68px;
+      height: 68px;
+    }
+
+    .obra-icono-grande {
+      width: 92px;
+      height: 92px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      background-color: var(--superficie);
+      border: 1.5px solid var(--azul-edytic);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cabecera-obra-info {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .cabecera-obra-info h2 {
+      margin: 0 0 4px;
+      font-size: 1.12rem;
+      color: var(--azul-edytic);
+    }
+
+    .cabecera-obra-info p {
+      margin: 0 0 8px;
+      font-size: 0.93rem;
+      color: var(--texto-secundario);
+    }
+
+    /* Citas literales y textos de referencia */
+    .cita-literal {
+      background-color: #F4F7FB;
+      border-left: 4px solid var(--azul-edytic);
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin: 14px 0;
+      user-select: text;
+    }
+
+    .cita-literal p {
+      margin: 0 0 10px;
+    }
+
+    .cita-literal p:last-child {
+      margin-bottom: 0;
+    }
+
+    .fuente-nota {
+      font-size: 0.88rem;
+      color: var(--texto-secundario);
+      margin-top: 8px;
+    }
+
+    .transicion-box {
+      background-color: var(--naranja-claro);
+      border: 1px solid #F7C692;
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-top: 20px;
+      font-weight: 500;
+    }
+
+    /* Opciones de preguntas (sin pistas visuales antes de comprobar) */
+    .pregunta-bloque {
+      border: 1px solid var(--borde-suave);
+      border-radius: 10px;
+      padding: 18px;
+      margin-top: 16px;
+      background-color: var(--superficie);
+    }
+
+    .pregunta-enunciado {
+      font-weight: 700;
+      margin: 0 0 12px;
+      color: var(--texto-principal);
+    }
+
+    .lista-opciones {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .opcion-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--borde-suave);
+      border-radius: 8px;
+      background-color: #FFFFFF;
+      cursor: pointer;
+    }
+
+    .opcion-item input {
+      margin-top: 3px;
+      width: auto;
+      flex-shrink: 0;
+    }
+
+    .opcion-item span {
+      font-weight: 400;
+      font-style: normal;
+      font-size: 1rem;
+      color: var(--texto-principal);
+    }
+
+    /* Retroalimentación */
+    .retro-box {
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: 8px;
+      border: 1.5px solid transparent;
+      font-size: 0.96rem;
+    }
+
+    .retro-exito {
+      background-color: var(--exito-bg);
+      border-color: var(--exito-borde);
+      color: var(--exito-texto);
+    }
+
+    .retro-aviso {
+      background-color: var(--aviso-bg);
+      border-color: var(--aviso-borde);
+      color: var(--aviso-texto);
+    }
+
+    .retro-error {
+      background-color: var(--error-bg);
+      border-color: var(--error-borde);
+      color: var(--error-texto);
+    }
+
+    .retro-info {
+      background-color: var(--azul-claro);
+      border-color: var(--azul-edytic);
+      color: var(--texto-principal);
+    }
+
+    /* Relacionar y ordenar accesibles */
+    .fila-relacion {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--borde-suave);
+    }
+
+    @media (max-width: 640px) {
+      .fila-relacion {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .lista-orden {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .item-orden {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      border: 1px solid var(--borde-suave);
+      border-radius: 8px;
+      background-color: #F9FBFD;
+    }
+
+    .item-orden-controles {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .item-orden-controles button {
+      padding: 6px 10px;
+      font-size: 0.88rem;
+    }
+
+    /* Ficha solo lectura y previsualización */
+    .ficha-lectura {
+      background-color: #F4F7FB;
+      border: 1px solid var(--borde-suave);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin: 12px 0;
+      font-size: 0.95rem;
+    }
+
+    .ficha-lectura p {
+      margin: 4px 0;
+    }
+
+    .esquema-pluscuam {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      background-color: var(--azul-claro);
+      border: 1px solid var(--borde-suave);
+      border-radius: 10px;
+      padding: 16px;
+      margin: 14px 0;
+    }
+
+    .parte-verbo {
+      background-color: var(--superficie);
+      border: 1.5px solid var(--azul-edytic);
+      border-radius: 8px;
+      padding: 10px 14px;
+    }
+
+    .parte-verbo strong {
+      color: var(--azul-edytic);
+      display: block;
+    }
+
+    .parte-verbo small {
+      color: var(--texto-secundario);
+    }
+
+    .signo-mas {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--naranja-edytic);
+    }
+
+    .prev-editorial {
+      border: 1.5px solid var(--azul-edytic);
+      border-radius: 10px;
+      padding: 18px;
+      background-color: #FFFFFF;
+      margin-top: 14px;
+    }
+
+    .prev-lema {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--azul-edytic);
+    }
+
+    .prev-origen {
+      font-style: italic;
+      color: var(--texto-secundario);
+      margin-left: 6px;
+    }
+
+    .prev-cat {
+      font-weight: 700;
+      color: var(--texto-principal);
+      margin: 6px 0;
+    }
+
+    .prev-ejemplo {
+      font-style: italic;
+      color: var(--texto-secundario);
+      margin-top: 8px;
+    }
+
+    .campo-copiable {
+      margin-top: 12px;
+    }
+
+    .referencia-pantalla {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid var(--borde-suave);
+      font-size: 0.88rem;
+      color: var(--texto-secundario);
+    }
+
+    .pie-cierre-logo {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--borde-suave);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .lista-cotejo {
+      list-style: none;
+      padding-left: 0;
+      margin: 10px 0 0;
+    }
+
+    .lista-cotejo li {
+      padding: 6px 0;
+      border-bottom: 1px dashed #D8E2EE;
+    }
+
+    .autoeval-fila {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--borde-suave);
+    }
+
+    .autoeval-opciones {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .autoeval-opciones label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .autoeval-opciones input {
+      width: auto;
+    }
+
+    .aféresis-tachado del {
+      background-color: var(--naranja-claro);
+      color: var(--error-texto);
+      padding: 0 4px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <div class="logo-franjas" aria-label="Espacio de Educación y TIC - DGES">
+        <img src="IMG_8658(3).png" alt="Espacio de Educación y TIC - DGES" />
+      </div>
+      <div class="progreso-box" aria-live="polite">
+        <div class="progreso-texto">
+          <span id="indicador-pantalla">Inicio</span>
+          <span id="indicador-progreso">Bienvenida</span>
+        </div>
+        <div class="barra-progreso" aria-hidden="true">
+          <div class="barra-progreso-relleno" id="barra-progreso-relleno"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-strip" aria-label="Navegación del recorrido">
+    <div class="nav-strip-inner">
+      <div class="nav-botones">
+        <button type="button" class="btn-secundario" id="btn-inicio">Inicio</button>
+        <button type="button" class="btn-secundario" id="btn-anterior">Anterior</button>
+        <button type="button" class="btn-primario" id="btn-siguiente">Siguiente</button>
+        <button type="button" class="btn-suave" id="btn-reiniciar">Reiniciar</button>
+      </div>
+      <div class="indice-rapido">
+        <label for="selector-pantalla">Ir a:</label>
+        <select id="selector-pantalla" aria-label="Índice de pantallas del recorrido">
+          <option value="inicio">Inicio — El mundo está hecho de palabras</option>
+          <option value="1">1. Mi palabra favorita</option>
+          <option value="2">2. Una palabra que suena a miel</option>
+          <option value="3">3. El diccionario en el diccionario</option>
+          <option value="4">4. Un diccionario fuera de lo común</option>
+          <option value="5">5. Una palabra, una ilustración</option>
+          <option value="6">6. Una palabra muy nuestra</option>
+          <option value="7">7. Las cosas sin nombre</option>
+          <option value="8">8. Laboratorio de neologismos</option>
+          <option value="9">9. La historia de una palabra</option>
+          <option value="cierre">Cierre — Lo que descubrimos</option>
+        </select>
+      </div>
+    </div>
+  </nav>
+
+  <main id="contenedor-principal" tabindex="-1">
+    <div class="aviso-sesion" role="note">
+      <strong>Aviso importante:</strong> Copiá o guardá tus respuestas antes de cerrar el recurso. Las producciones permanecen solo durante esta sesión en el navegador y no se guardan de forma permanente ni se envían a servidores externos.
+    </div>
+    <div id="vista-activa"></div>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const PANTALLAS = [
+        "inicio",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "cierre"
+      ];
+
+      // Estado único en memoria de sesión (no se pierde al reconstruir vistas)
+      const estado = {
+        pantallaActual: "inicio",
+        act1: {
+          palabra: "",
+          definicion: "",
+          sinonimo: "",
+          ejemplo: "",
+          bonus: "",
+          revisionHecha: false
+        },
+        preguntas: {
+          p2_1: { intentos: 0, resuelta: false, solucionVista: false, seleccion: null },
+          p2_2: { intentos: 0, resuelta: false, solucionVista: false, seleccion: null },
+          p2_3: { intentos: 0, resuelta: false, solucionVista: false, seleccion: null },
+          p3_1: { intentos: 0, resuelta: false, solucionVista: false, seleccion: {} },
+          p3_2: { intentos: 0, resuelta: false, solucionVista: false, seleccion: null },
+          p3_3: { intentos: 0, resuelta: false, solucionVista: false, texto: "" },
+          p3_4: { intentos: 0, resuelta: false, solucionVista: false, seleccion: null },
+          p3_5: { intentos: 0, resuelta: false, solucionVista: false, orden: [] },
+          p3_6: { intentos: 0, resuelta: false, solucionVista: false, seleccion: null },
+          p4_1: { intentos: 0, resuelta: false, solucionVista: false, seleccion: null },
+          p4_2: { intentos: 0, resuelta: false, solucionVista: false, seleccion: [] },
+          p4_3: { intentos: 0, resuelta: false, solucionVista: false, seleccion: {} },
+          p4_4: { texto: "", revisada: false },
+          p5_1: { intentos: 0, resuelta: false, solucionVista: false, seleccion: null },
+          p5_2: { texto: "", ayudaMostrada: false },
+          p5_3: { partesMostradas: false },
+          p5_4: { intentos: 0, resuelta: false, solucionVista: false, seleccion: null },
+          p6_1: { intentos: 0, resuelta: false, solucionVista: false, seleccion: {} },
+          p6_2: { intentos: 0, resuelta: false, solucionVista: false, seleccion: null },
+          p6_3a: { intentos: 0, resuelta: false, solucionVista: false, seleccion: null, transformacionMostrada: false },
+          p6_3b: { intentos: 0, resuelta: false, solucionVista: false, texto: "" },
+          p6_4: { intentos: 0, resuelta: false, solucionVista: false, seleccion: null },
+          p6_5: { texto: "", revisada: false },
+          p7_1: { intentos: 0, resuelta: false, solucionVista: false, seleccion: null },
+          p7_2: { intentos: 0, resuelta: false, solucionVista: false, seleccion: null }
+        },
+        act8: {
+          guiado: {
+            primera: "",
+            segunda: "",
+            creada: "",
+            intentado: false,
+            pistaVisible: false,
+            solucionVisible: false
+          },
+          modeloPartesVisible: false,
+          propio: {
+            lema: "",
+            origen: "",
+            categoria: "",
+            definicion: "",
+            ejemplo: "",
+            ilustracion: "",
+            revisionVisible: false
+          }
+        },
+        act9: {
+          p9_1: { intentos: 0, resuelta: false, solucionVista: false, seleccion: null },
+          p9_2: { intentos: 0, resuelta: false, solucionVista: false, seleccion: null },
+          p9_3: { intentos: 0, resuelta: false, solucionVista: false, seleccion: null },
+          p9_4: { intentos: 0, resuelta: false, solucionVista: false, seleccion: null },
+          ficha: {
+            palabra: "",
+            etimologia: "",
+            historia: "",
+            uso: "",
+            fuentes: [""],
+            revisionMostrada: false
+          },
+          articulo: {
+            titulo: "",
+            texto: "",
+            fuentes: "",
+            ayudaVisible: false,
+            apoyoIntroVisible: false,
+            revisionVisible: false
+          }
+        },
+        cierre: {
+          autoeval: {}
+        }
+      };
+
+      // Barajado inicial una sola vez por intento para p3_5
+      const ORDEN_INICIAL_3_5 = [
+        "etimologia",
+        "ejemplo",
+        "categoria",
+        "definicion",
+        "lema"
+      ];
+      estado.preguntas.p3_5.orden = [...ORDEN_INICIAL_3_5];
+
+      const ETIQUETAS_3_5 = {
+        lema: "Lema",
+        etimologia: "Etimología",
+        categoria: "Categoría gramatical",
+        definicion: "Definición",
+        ejemplo: "Ejemplo de uso"
+      };
+
+      // SVG editoriales EDYTIC (azul #0F458A, naranja #FF9027 y fondo claro)
+      function iconoSVG(tipo, tamano = 56) {
+        if (tipo === "dle") {
+          return `<svg width="${tamano}" height="${tamano}" viewBox="0 0 64 64" role="img" aria-label="Ilustración representativa de consulta en diccionario digital con lupa">
+            <rect x="10" y="12" width="34" height="40" rx="4" fill="#FFFFFF" stroke="#0F458A" stroke-width="2.5"/>
+            <line x1="16" y1="22" x2="36" y2="22" stroke="#0F458A" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="16" y1="30" x2="32" y2="30" stroke="#0F458A" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="16" y1="38" x2="28" y2="38" stroke="#0F458A" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="43" cy="41" r="10" fill="#FFF4E8" stroke="#FF9027" stroke-width="3"/>
+            <line x1="50" y1="48" x2="57" y2="55" stroke="#0F458A" stroke-width="3.5" stroke-linecap="round"/>
+          </svg>`;
+        }
+        if (tipo === "mediavaca") {
+          return `<svg width="${tamano}" height="${tamano}" viewBox="0 0 64 64" role="img" aria-label="Ilustración representativa de Mis primeras 80.000 palabras con libro abierto y lápiz">
+            <path d="M10 18 Q21 14 32 20 Q43 14 54 18 L54 48 Q43 44 32 50 Q21 44 10 48 Z" fill="#FFFFFF" stroke="#0F458A" stroke-width="2.5"/>
+            <line x1="32" y1="20" x2="32" y2="50" stroke="#0F458A" stroke-width="2"/>
+            <circle cx="20" cy="30" r="4" fill="#FF9027"/>
+            <polygon points="44,24 52,32 42,42 34,34" fill="#FF9027" stroke="#0F458A" stroke-width="1.5"/>
+          </svg>`;
+        }
+        if (tipo === "deu") {
+          return `<svg width="${tamano}" height="${tamano}" viewBox="0 0 64 64" role="img" aria-label="Ilustración representativa del Diccionario del español del Uruguay con libro y silueta de Uruguay">
+            <rect x="10" y="14" width="24" height="36" rx="3" fill="#FFFFFF" stroke="#0F458A" stroke-width="2.5"/>
+            <line x1="15" y1="23" x2="29" y2="23" stroke="#0F458A" stroke-width="2"/>
+            <line x1="15" y1="30" x2="27" y2="30" stroke="#0F458A" stroke-width="2"/>
+            <path d="M42 22 L53 24 L51 34 L45 43 L39 36 Z" fill="#FF9027" stroke="#0F458A" stroke-width="2"/>
+            <ellipse cx="47" cy="14" rx="8" ry="5" fill="#FFFFFF" stroke="#0F458A" stroke-width="1.8"/>
+          </svg>`;
+        }
+        if (tipo === "hanakotoba") {
+          return `<svg width="${tamano}" height="${tamano}" viewBox="0 0 64 64" role="img" aria-label="Ilustración representativa de Hanakotoba con libro y flor">
+            <rect x="10" y="15" width="24" height="35" rx="3" fill="#FFFFFF" stroke="#0F458A" stroke-width="2.5"/>
+            <path d="M45 50 Q45 34 48 22" fill="none" stroke="#0F458A" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="48" cy="20" r="6" fill="#FF9027" stroke="#0F458A" stroke-width="1.8"/>
+            <circle cx="42" cy="28" r="4.5" fill="#FFF4E8" stroke="#FF9027" stroke-width="2"/>
+          </svg>`;
+        }
+        // Ilustración didáctica nueva para Actividad 5 (huevo y gallina frente a frente con signo de interrogación)
+        return `<svg width="${tamano}" height="${tamano}" viewBox="0 0 180 96" role="img" aria-label="Elaboración didáctica: un huevo y una gallina frente a frente con un signo de interrogación entre ambos">
+          <ellipse cx="38" cy="52" rx="16" ry="22" fill="#FFF4E8" stroke="#0F458A" stroke-width="2.6"/>
+          <text x="90" y="58" text-anchor="middle" font-size="30" font-weight="800" fill="#FF9027">?</text>
+          <path d="M124 58 C124 42 140 34 152 38 L158 34 L156 42 C162 46 162 56 154 62 L156 72 L150 72 L148 64 L138 64 L136 72 L130 72 L132 63 C127 61 124 60 124 58 Z" fill="#FFFFFF" stroke="#0F458A" stroke-width="2.4" stroke-linejoin="round"/>
+          <circle cx="151" cy="43" r="2" fill="#FF9027"/>
+        </svg>`;
+      }
+
+      function tieneEscritosSinGuardar() {
+        const a1 = estado.act1;
+        const a8 = estado.act8;
+        const a9 = estado.act9;
+        return Boolean(
+          a1.palabra.trim() ||
+          a1.definicion.trim() ||
+          a1.sinonimo.trim() ||
+          a1.ejemplo.trim() ||
+          a1.bonus.trim() ||
+          a8.guiado.primera.trim() ||
+          a8.guiado.segunda.trim() ||
+          a8.guiado.creada.trim() ||
+          a8.propio.lema.trim() ||
+          a8.propio.origen.trim() ||
+          a8.propio.definicion.trim() ||
+          a8.propio.ejemplo.trim() ||
+          a9.ficha.palabra.trim() ||
+          a9.ficha.etimologia.trim() ||
+          a9.ficha.historia.trim() ||
+          a9.ficha.uso.trim() ||
+          a9.articulo.titulo.trim() ||
+          a9.articulo.texto.trim() ||
+          a9.articulo.fuentes.trim()
+        );
+      }
+
+      function descargarTXT(nombreArchivo, contenido) {
+        const blob = new Blob([contenido], { type: "text/plain;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const enlace = document.createElement("a");
+        enlace.href = url;
+        enlace.download = nombreArchivo;
+        document.body.appendChild(enlace);
+        enlace.click();
+        document.body.removeChild(enlace);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function copiarTexto(texto, destinoContenedorId, etiquetaCampo) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(texto).then(
+            () => {
+              mostrarCampoSeleccionable(destinoContenedorId, texto, etiquetaCampo, true);
+            },
+            () => {
+              mostrarCampoSeleccionable(destinoContenedorId, texto, etiquetaCampo, false);
+            }
+          );
+        } else {
+          mostrarCampoSeleccionable(destinoContenedorId, texto, etiquetaCampo, false);
+        }
+      }
+
+      function mostrarCampoSeleccionable(contenedorId, texto, etiquetaCampo, copiadoOk) {
+        const cont = document.getElementById(contenedorId);
+        if (!cont) return;
+        const estadoMsg = copiadoOk
+          ? "Texto copiado al portapapeles. También podés seleccionarlo o copiarlo desde este recuadro:"
+          : "Seleccioná y copiá el texto desde este recuadro (útil si el portapapeles está bloqueado dentro de un marco):";
+        cont.innerHTML = `
+          <div class="retro-box retro-info campo-copiable">
+            <p style="margin:0 0 8px;"><strong>${estadoMsg}</strong></p>
+            <label for="copia-${contenedorId}" class="fuente-nota" style="display:block;margin-bottom:4px;">${etiquetaCampo}</label>
+            <textarea id="copia-${contenedorId}" readonly style="min-height:120px;">${escaparHTML(texto)}</textarea>
+          </div>
+        `;
+        const area = document.getElementById(`copia-${contenedorId}`);
+        if (area) {
+          area.focus();
+          area.select();
+        }
+      }
+
+      function escaparHTML(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function normalizarRespuestaBreve(valor) {
+        return String(valor || "")
+          .trim()
+          .toLowerCase()
+          .replace(/\s+/g, " ");
+      }
+
+      function actualizarCromado() {
+        const p = estado.pantallaActual;
+        const indPantalla = document.getElementById("indicador-pantalla");
+        const indProgreso = document.getElementById("indicador-progreso");
+        const barra = document.getElementById("barra-progreso-relleno");
+        const selector = document.getElementById("selector-pantalla");
+        const btnAnt = document.getElementById("btn-anterior");
+        const btnSig = document.getElementById("btn-siguiente");
+
+        selector.value = p;
+        const idx = PANTALLAS.indexOf(p);
+        btnAnt.disabled = idx <= 0;
+        btnSig.disabled = idx >= PANTALLAS.length - 1;
+
+        if (p === "inicio") {
+          indPantalla.textContent = "Inicio";
+          indProgreso.textContent = "Bienvenida";
+          barra.style.width = "0%";
+        } else if (p === "cierre") {
+          indPantalla.textContent = "Cierre";
+          indProgreso.textContent = "Síntesis";
+          barra.style.width = "100%";
+        } else {
+          const num = parseInt(p, 10);
+          indPantalla.textContent = `Actividad ${num}`;
+          indProgreso.textContent = `${num} de 9`;
+          barra.style.width = `${Math.round((num / 9) * 100)}%`;
+        }
+      }
+
+      // Renderizado de preguntas cerradas de selección única
+      function renderSeleccionUnica(id, titulo, opciones, clave, retroOpciones, retroAcierto, extraHTML = "") {
+        const q = estado.preguntas[id];
+        let html = `<div class="pregunta-bloque" id="bloque-${id}">
+          <p class="pregunta-enunciado">${titulo}</p>
+          <div class="lista-opciones">`;
+
+        opciones.forEach((op) => {
+          const checked = q.seleccion === op.valor ? "checked" : "";
+          html += `<label class="opcion-item">
+            <input type="radio" name="${id}" value="${op.valor}" ${checked} />
+            <span>${op.texto}</span>
+          </label>`;
+        });
+
+        html += `</div>${extraHTML}
+          <div class="acciones-fila">
+            <button type="button" class="btn-primario" data-comprobar-unica="${id}">Comprobar</button>`;
+
+        if (q.intentos >= 1 && !q.resuelta) {
+          html += `<button type="button" class="btn-secundario" data-solucion="${id}">Ver solución</button>`;
+        }
+        html += `</div><div id="retro-${id}"></div></div>`;
+        return html;
+      }
+
+      function procesarSeleccionUnica(id, clave, retroOpciones, retroAcierto) {
+        const q = estado.preguntas[id];
+        const marcada = document.querySelector(`input[name="${id}"]:checked`);
+        const retroEl = document.getElementById(`retro-${id}`);
+
+        if (!marcada) {
+          retroEl.innerHTML = `<div class="retro-box retro-aviso"><strong>Falta responder:</strong> Seleccioná una opción antes de pulsar «Comprobar».</div>`;
+          return;
+        }
+
+        q.seleccion = marcada.value;
+        q.intentos += 1;
+
+        if (q.seleccion === clave) {
+          q.resuelta = true;
+          retroEl.innerHTML = `<div class="retro-box retro-exito"><strong>Respuesta acertada.</strong> ${retroAcierto}</div>`;
+        } else {
+          q.resuelta = false;
+          const comentarioOpcion = retroOpciones[q.seleccion] || "Revisá tu elección y volvé a intentarlo.";
+          retroEl.innerHTML = `<div class="retro-box retro-error"><strong>A revisar:</strong> ${comentarioOpcion} Podés corregir tu elección e intentarlo otra vez.</div>`;
+        }
+        renderizar();
+      }
+
+      function mostrarSolucionUnica(id, clave, retroAcierto) {
+        const q = estado.preguntas[id];
+        q.solucionVista = true;
+        const retroEl = document.getElementById(`retro-${id}`);
+        if (retroEl) {
+          retroEl.innerHTML = `<div class="retro-box retro-info"><strong>Solución consultada (opción ${clave}):</strong> ${retroAcierto}</div>`;
+        }
+      }
+
+      // Renderizado de pantallas
+      function renderInicio() {
+        return `
+          <section class="tarjeta" aria-labelledby="tit-inicio">
+            <div style="margin-bottom:16px;">
+              <div class="logo-franjas" aria-label="Espacio de Educación y TIC - DGES">
+                <img src="IMG_8658(3).png" alt="Espacio de Educación y TIC - DGES" />
+              </div>
+            </div>
+            <h1 class="titulo-pantalla" id="tit-inicio">El mundo está hecho de palabras</h1>
+            <p class="subtitulo-pantalla">Un recorrido por los diccionarios y la creación de nuevas palabras.</p>
+
+            <p>¿Tenés una palabra favorita? ¿Alguna vez sentiste algo que no sabías cómo nombrar? ¿Te imaginás inventando una palabra que todavía no existe?</p>
+            <p>En este recorrido vas a descubrir diccionarios muy diferentes, explorar cómo se definen las palabras, conocer algunas de sus historias y crear nuevas palabras para nombrar situaciones del mundo que te rodea.</p>
+
+            <h2 class="bloque-titulo">Los diccionarios que vamos a explorar</h2>
+            <div class="galeria-obras">
+              <article class="obra-card">
+                <div class="obra-icono">${iconoSVG("dle", 46)}</div>
+                <div>
+                  <h3 class="obra-titulo">Diccionario de la lengua española (RAE-ASALE).</h3>
+                  <p class="obra-desc">Un diccionario general de nuestra lengua.</p>
+                </div>
+              </article>
+              <article class="obra-card">
+                <div class="obra-icono">${iconoSVG("mediavaca", 46)}</div>
+                <div>
+                  <h3 class="obra-titulo">Mis primeras 80.000 palabras (Media Vaca).</h3>
+                  <p class="obra-desc">Un diccionario que reúne palabras e ilustraciones.</p>
+                </div>
+              </article>
+              <article class="obra-card">
+                <div class="obra-icono">${iconoSVG("deu", 46)}</div>
+                <div>
+                  <h3 class="obra-titulo">Diccionario del español del Uruguay (Academia Nacional de Letras).</h3>
+                  <p class="obra-desc">Un diccionario dedicado al español que hablamos en Uruguay.</p>
+                </div>
+              </article>
+              <article class="obra-card">
+                <div class="obra-icono">${iconoSVG("hanakotoba", 46)}</div>
+                <div>
+                  <h3 class="obra-titulo">Hanakotoba. El lenguaje de las flores (Alex Pler, recopilador; Satori).</h3>
+                  <p class="obra-desc">Un diccionario que nos acerca a palabras del japonés.</p>
+                </div>
+              </article>
+            </div>
+
+            <p>Vas a leer, escuchar, escribir, resolver desafíos y reflexionar sobre la lengua. Al final crearás una palabra nueva y escribirás un pequeño artículo para contar la historia de la palabra que elegiste al comienzo.</p>
+
+            <div class="aviso-sesion">
+              <strong>Antes de comenzar:</strong> Podés escribir dentro del recurso, pero tus producciones no se guardan de forma permanente. Copialas en el cuaderno o guardalas en un documento antes de cerrar la página.
+            </div>
+
+            <div class="acciones-fila">
+              <button type="button" class="btn-primario" id="btn-comenzar-recorrido">Comenzar el recorrido</button>
+            </div>
+
+            <div class="referencia-pantalla">
+              Material de referencia: Espacio de Educación y TIC - DGES; obras exploradas: DLE (RAE-ASALE), <em>Mis primeras 80.000 palabras</em> (Media Vaca), <em>Diccionario del español del Uruguay</em> (Academia Nacional de Letras) y <em>Hanakotoba. El lenguaje de las flores</em> (Alex Pler, recop.; Satori).
+            </div>
+          </section>
+        `;
+      }
+
+      function renderAct1() {
+        const d = estado.act1;
+        return `
+          <section class="tarjeta" aria-labelledby="tit-act1">
+            <h1 class="titulo-pantalla" id="tit-act1">Actividad 1. Mi palabra favorita</h1>
+            <p class="subtitulo-pantalla">Escritura inicial (modalidad recomendada en papel, sin dispositivos; alternativa digital sin consultas).</p>
+
+            <p><strong>Consigna:</strong> Elegí una palabra del español que te guste especialmente. Imaginá que estás creando un diccionario y escribí una entrada para esa palabra. Completá los siguientes campos con tus propios conocimientos, sin consultar diccionarios, internet ni otras fuentes. Realizá la ficha en el cuaderno o, si tu docente lo propone, en el formulario digital. No te preocupes si todavía no sabés cómo se construye una entrada: vamos a descubrirlo durante el recorrido.</p>
+
+            <div class="tarjeta-sub">
+              <h2 class="sub-titulo" style="margin-top:0;">Entrada de diccionario</h2>
+
+              <label for="act1-palabra"><strong>Palabra elegida:</strong> Escribí tu palabra</label>
+              <input type="text" id="act1-palabra" value="${escaparHTML(d.palabra)}" placeholder="Escribí la palabra elegida" />
+
+              <label for="act1-definicion" style="display:block;margin-top:12px;"><strong>Definición:</strong> Explicá qué significa con tus propias palabras</label>
+              <textarea id="act1-definicion" placeholder="Explicá qué significa con tus propias palabras">${escaparHTML(d.definicion)}</textarea>
+
+              <label for="act1-sinonimo" style="display:block;margin-top:12px;"><strong>Sinónimo:</strong> Proponé al menos una palabra de significado semejante. Si no encontrás un sinónimo adecuado, podés explicarlo</label>
+              <input type="text" id="act1-sinonimo" value="${escaparHTML(d.sinonimo)}" placeholder="Sinónimo o explicación" />
+
+              <label for="act1-ejemplo" style="display:block;margin-top:12px;"><strong>Ejemplo de uso:</strong> Escribí un enunciado en el que utilices la palabra</label>
+              <textarea id="act1-ejemplo" placeholder="Escribí un enunciado en el que utilices la palabra">${escaparHTML(d.ejemplo)}</textarea>
+            </div>
+
+            <div class="tarjeta-sub" style="background-color:var(--naranja-claro);border-color:#F7C692;">
+              <h2 class="sub-titulo" style="margin-top:0;">Bonus track: ¿por qué elegiste esta palabra?</h2>
+              <p style="margin-top:0;">Esta información no suele aparecer en los diccionarios, pero nos interesa conocer los motivos de tu elección. Pensá en cómo suena, qué significa, qué te recuerda o qué sensaciones te genera. Desarrollá tu respuesta.</p>
+              <label for="act1-bonus" class="fuente-nota" style="display:block;margin-bottom:6px;">Desarrollá los motivos de tu elección:</label>
+              <textarea id="act1-bonus" class="amplio" placeholder="Escribí por qué elegiste esta palabra...">${escaparHTML(d.bonus)}</textarea>
+            </div>
+
+            <div class="acciones-fila">
+              <button type="button" class="btn-primario" id="btn-act1-revisar">Revisar mi producción</button>
+              <button type="button" class="btn-secundario" id="btn-act1-copiar">Copiar mi producción</button>
+              <button type="button" class="btn-secundario" id="btn-act1-txt">Guardar como TXT</button>
+              <button type="button" class="btn-acento" id="btn-act1-siguiente">Siguiente</button>
+            </div>
+
+            <div id="act1-resultado"></div>
+            <div id="act1-copia-area"></div>
+
+            <div class="referencia-pantalla">
+              Actividad diagnóstica sin calificación. Tu producción inicial se conserva durante la sesión para retomarla en la actividad 9.
+            </div>
+          </section>
+        `;
+      }
+
+      function textoAct1Completo() {
+        const d = estado.act1;
+        return [
+          "ACTIVIDAD 1 — MI PALABRA FAVORITA",
+          `Palabra elegida: ${d.palabra || "(sin completar)"}`,
+          `Definición: ${d.definicion || "(sin completar)"}`,
+          `Sinónimo o comentario: ${d.sinonimo || "(sin completar)"}`,
+          `Ejemplo de uso: ${d.ejemplo || "(sin completar)"}`,
+          `Bonus track (¿por qué elegiste esta palabra?): ${d.bonus || "(sin completar)"}`
+        ].join("
+
+");
+      }
+
+      function renderAct2() {
+        return `
+          <section class="tarjeta" aria-labelledby="tit-act2">
+            <h1 class="titulo-pantalla" id="tit-act2">Actividad 2. Una palabra que suena a miel</h1>
+            <p class="subtitulo-pantalla">Comprensión oral a partir de Shakira</p>
+
+            <p>En 2011, el Instituto Cervantes invitó a distintas personas a elegir su palabra favorita del español. Escuchá a Shakira y descubrí cuál eligió y por qué.</p>
+
+            <div class="tarjeta-sub">
+              <p style="margin-top:0;"><strong>Material audiovisual:</strong> «El Día E - La palabra favorita de Shakira», campaña del Instituto Cervantes (2011), canal Estandartenews en YouTube (31 segundos).</p>
+              <div class="acciones-fila">
+                <a class="btn-primario" href="https://www.youtube.com/watch?v=i8mJRx_t0Z8" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-block;padding:10px 16px;border-radius:8px;">Ver el video en YouTube</a>
+                <a class="btn-secundario" href="https://blogs.cervantes.es/londres/2011/05/31/palabras-favoritas-de-los-embajadores-de-el-dia-e-2011/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-block;padding:10px 16px;border-radius:8px;">Referencia Instituto Cervantes</a>
+              </div>
+              <div style="margin-top:14px;">
+                <iframe width="100%" height="290" style="max-width:520px;border:1px solid var(--borde-suave);border-radius:8px;" src="https://www.youtube.com/embed/i8mJRx_t0Z8" title="El Día E - La palabra favorita de Shakira" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+              </div>
+            </div>
+
+            ${renderSeleccionUnica(
+              "p2_1",
+              "2.1. ¿Por qué Shakira eligió esa palabra? (Selección única)",
+              [
+                { valor: "A", texto: "A. Porque le recuerda una canción que escuchaba desde pequeña." },
+                { valor: "B", texto: "B. Porque la relaciona con la miel, el fluir y la melodía." },
+                { valor: "C", texto: "C. Porque es una palabra que suele escuchar en otros idiomas." },
+                { valor: "D", texto: "D. Porque le recuerda una comida típica de su lugar de origen." }
+              ],
+              "B",
+              {
+                A: "No menciona una canción en particular; escuchá qué asociaciones hace.",
+                C: "No justifica su elección por escucharla en otras lenguas.",
+                D: "Menciona la miel, pero no una comida típica."
+              },
+              "Exacto: la elige por esas asociaciones sonoras y de significado."
+            )}
+
+            <div class="tarjeta-sub">
+              <h2 class="sub-titulo" style="margin-top:0;">2.2. El significado en el diccionario</h2>
+              <p>Melifluo, meliflua es un adjetivo relacionado con la miel y, en un sentido figurado, con la suavidad o dulzura en el trato o el habla, a veces con intención crítica. Proviene del latín <em>mellifluus</em>.</p>
+              <p><a href="https://dle.rae.es/melifluo" target="_blank" rel="noopener noreferrer">Consultar entrada «melifluo» en el DLE</a></p>
+              <p>Leé el ejemplo de uso que ofrece el DLE: <em>«Habla con un tonillo melifluo bastante irritante»</em>.</p>
+            </div>
+
+            ${renderSeleccionUnica(
+              "p2_2",
+              "En ese enunciado, ¿qué caracteriza el adjetivo melifluo?",
+              [
+                { valor: "A", texto: "A. La intensidad o el volumen de la voz." },
+                { valor: "B", texto: "B. La dificultad de pronunciar las palabras." },
+                { valor: "C", texto: "C. La rapidez con que se expresa la persona." },
+                { valor: "D", texto: "D. La dulzura de la manera de hablar." }
+              ],
+              "D",
+              {
+                A: "El adjetivo no alude al volumen, la pronunciación ni la velocidad; consultá los sentidos del término.",
+                B: "El adjetivo no alude al volumen, la pronunciación ni la velocidad; consultá los sentidos del término.",
+                C: "El adjetivo no alude al volumen, la pronunciación ni la velocidad; consultá los sentidos del término."
+              },
+              "La palabra caracteriza la manera de hablar. El adjetivo «irritante» señala una valoración negativa: la dulzura del trato o del habla también puede percibirse como excesiva o fingida."
+            )}
+
+            ${renderSeleccionUnica(
+              "p2_3",
+              "2.3. Elegí la afirmación adecuada.",
+              [
+                { valor: "A", texto: "A. Los motivos de elección y el origen de una palabra son datos diferentes." },
+                { valor: "B", texto: "B. Los motivos de elección siempre explican cómo nació una palabra." },
+                { valor: "C", texto: "C. La historia de una palabra depende de las preferencias personales." }
+              ],
+              "A",
+              {
+                B: "Una asociación personal no es necesariamente una explicación etimológica. Para conocer el origen de una palabra se consultan fuentes especializadas.",
+                C: "Una asociación personal no es necesariamente una explicación etimológica. Para conocer el origen de una palabra se consultan fuentes especializadas."
+              },
+              "Una asociación personal no es necesariamente una explicación etimológica. Para conocer el origen de una palabra se consultan fuentes especializadas."
+            )}
+
+            <div class="transicion-box">
+              <strong>Transición:</strong> Ya elegiste una palabra y escuchaste una elección ajena. Ahora vamos a averiguar cómo se organiza la información sobre las palabras en un diccionario.
+            </div>
+
+            <div class="referencia-pantalla">
+              Fuentes: Estandartenews (YouTube), «El Día E - La palabra favorita de Shakira» (2011); Instituto Cervantes; RAE-ASALE, DLE, entrada <em>melifluo</em>.
+            </div>
+          </section>
+        `;
+      }
+
+      function renderAct3() {
+        const p3 = estado.preguntas.p3_3;
+        const p5 = estado.preguntas.p3_5;
+        const a1 = estado.act1;
+
+        let ordenHTML = `<ul class="lista-orden" aria-label="Partes de un artículo sencillo para ordenar">`;
+        p5.orden.forEach((claveItem, idx) => {
+          ordenHTML += `<li class="item-orden">
+            <span><strong>${idx + 1}.</strong> ${ETIQUETAS_3_5[claveItem]}</span>
+            <div class="item-orden-controles">
+              <button type="button" class="btn-suave" data-subir-35="${idx}" ${idx === 0 ? "disabled" : ""} aria-label="Subir ${ETIQUETAS_3_5[claveItem]}">Subir</button>
+              <button type="button" class="btn-suave" data-bajar-35="${idx}" ${idx === p5.orden.length - 1 ? "disabled" : ""} aria-label="Bajar ${ETIQUETAS_3_5[claveItem]}">Bajar</button>
+            </div>
+          </li>`;
+        });
+        ordenHTML += `</ul>`;
+
+        const fichaInicialHTML = a1.palabra.trim() || a1.definicion.trim() || a1.sinonimo.trim() || a1.ejemplo.trim()
+          ? `<div class="ficha-lectura">
+              <p><strong>Tu ficha inicial de la actividad 1 (solo lectura):</strong></p>
+              <p><strong>Palabra elegida:</strong> ${escaparHTML(a1.palabra || "—")}</p>
+              <p><strong>Definición:</strong> ${escaparHTML(a1.definicion || "—")}</p>
+              <p><strong>Sinónimo:</strong> ${escaparHTML(a1.sinonimo || "—")}</p>
+              <p><strong>Ejemplo de uso:</strong> ${escaparHTML(a1.ejemplo || "—")}</p>
+            </div>`
+          : `<div class="ficha-lectura">
+              <p>Si realizaste la actividad 1 en papel, conservá esa ficha para retomarla en la actividad 9.</p>
+            </div>`;
+
+        return `
+          <section class="tarjeta" aria-labelledby="tit-act3">
+            <h1 class="titulo-pantalla" id="tit-act3">Actividad 3. El diccionario en el diccionario</h1>
+            <p class="subtitulo-pantalla">Estructura del artículo lexicográfico en el DLE</p>
+
+            <div class="cabecera-obra">
+              <div class="obra-icono-grande">${iconoSVG("dle", 64)}</div>
+              <div class="cabecera-obra-info">
+                <h2>Diccionario de la lengua española (RAE-ASALE), 24.ª edición (2026)</h2>
+                <p>Entrada <em>diccionario</em> (verificada el 15/12/2026).</p>
+                <a class="btn-primario" href="https://dle.rae.es/diccionario" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-block;padding:8px 14px;border-radius:8px;font-size:0.9rem;">Consultar diccionario en el DLE</a>
+              </div>
+            </div>
+
+            <p>¿Qué pasa si buscamos la palabra <em>diccionario</em> en un diccionario? Abrí la entrada y observá cómo está organizada. Fijate en la información ubicada antes y después de las definiciones.</p>
+
+            <div class="cita-literal">
+              <p><strong>diccionario</strong></p>
+              <p>Del b. lat. <em>dictionarium</em>.</p>
+              <p>1. a. m. Repertorio en forma de libro o en soporte electrónico en el que se recogen, según un orden determinado, las palabras o expresiones de una o más lenguas, o de una materia concreta, acompañadas de su definición, equivalencia o explicación. <em>Busca en el diccionario las palabras que no comprendas.</em></p>
+              <p>SINÓNIMOS Y AFINES glosario - tesoro - tesauro - enciclopedia - repertorio | amansaburros - léxico - lexicón - mataburros - tumbaburros - vocabulario</p>
+              <p>b. m. Catálogo de noticias o datos de un mismo género, ordenado alfabéticamente. <em>Diccionario bibliográfico, biográfico, geográfico.</em></p>
+              <p class="fuente-nota">Fuente: RAE-ASALE, <em>Diccionario de la lengua española</em>, entrada <em>diccionario</em>.</p>
+            </div>
+
+            <div class="tarjeta-sub">
+              <h2 class="sub-titulo" style="margin-top:0;">Modelo complementario: Diccionario del estudiante</h2>
+              <div class="cita-literal" style="margin:8px 0 0;">
+                <p><strong>diccionario</strong></p>
+                <p>m. Libro en el que se recogen, según un orden determinado, gralm. alfabético, las palabras o expresiones de una o más lenguas, o de una materia concreta, acompañadas de su definición o de su equivalencia. <em>Busca en el diccionario las palabras que no comprendas.</em></p>
+                <p class="fuente-nota">Fuente: RAE, <em>Diccionario del estudiante</em>, entrada <em>diccionario</em>.</p>
+              </div>
+            </div>
+
+            <div class="pregunta-bloque" id="bloque-p3_1">
+              <p class="pregunta-enunciado">3.1. Relacioná las partes del artículo.</p>
+              <div class="fila-relacion">
+                <div><strong>diccionario</strong></div>
+                <div>
+                  <select id="rel-31-1" aria-label="Relación para diccionario">
+                    <option value="">Selecciona una opción</option>
+                    <option value="etimologia">Etimología: información sobre su origen</option>
+                    <option value="gramatica">Información gramatical: sustantivo masculino</option>
+                    <option value="lema">Lema: palabra que encabeza el artículo</option>
+                    <option value="definicion">Definición: explicación de qué es un diccionario</option>
+                    <option value="ejemplo">Ejemplo de uso: enunciado en cursiva que utiliza diccionario</option>
+                    <option value="sinonimos">Sinónimos y palabras afines</option>
+                  </select>
+                </div>
+              </div>
+              <div class="fila-relacion">
+                <div><strong>Del b. lat. <em>dictionarium</em></strong></div>
+                <div>
+                  <select id="rel-31-2" aria-label="Relación para Del b. lat. dictionarium">
+                    <option value="">Selecciona una opción</option>
+                    <option value="gramatica">Información gramatical: sustantivo masculino</option>
+                    <option value="sinonimos">Sinónimos y palabras afines</option>
+                    <option value="etimologia">Etimología: información sobre su origen</option>
+                    <option value="lema">Lema: palabra que encabeza el artículo</option>
+                    <option value="ejemplo">Ejemplo de uso: enunciado en cursiva que utiliza diccionario</option>
+                    <option value="definicion">Definición: explicación de qué es un diccionario</option>
+                  </select>
+                </div>
+              </div>
+              <div class="fila-relacion">
+                <div><strong>m.</strong></div>
+                <div>
+                  <select id="rel-31-3" aria-label="Relación para m.">
+                    <option value="">Selecciona una opción</option>
+                    <option value="definicion">Definición: explicación de qué es un diccionario</option>
+                    <option value="lema">Lema: palabra que encabeza el artículo</option>
+                    <option value="gramatica">Información gramatical: sustantivo masculino</option>
+                    <option value="ejemplo">Ejemplo de uso: enunciado en cursiva que utiliza diccionario</option>
+                    <option value="etimologia">Etimología: información sobre su origen</option>
+                    <option value="sinonimos">Sinónimos y palabras afines</option>
+                  </select>
+                </div>
+              </div>
+              <div class="fila-relacion">
+                <div><strong>Explicación de qué es un diccionario</strong></div>
+                <div>
+                  <select id="rel-31-4" aria-label="Relación para Explicación de qué es un diccionario">
+                    <option value="">Selecciona una opción</option>
+                    <option value="ejemplo">Ejemplo de uso: enunciado en cursiva que utiliza diccionario</option>
+                    <option value="definicion">Definición: explicación de qué es un diccionario</option>
+                    <option value="etimologia">Etimología: información sobre su origen</option>
+                    <option value="sinonimos">Sinónimos y palabras afines</option>
+                    <option value="lema">Lema: palabra que encabeza el artículo</option>
+                    <option value="gramatica">Información gramatical: sustantivo masculino</option>
+                  </select>
+                </div>
+              </div>
+              <div class="fila-relacion">
+                <div><strong>Enunciado en cursiva que utiliza <em>diccionario</em></strong></div>
+                <div>
+                  <select id="rel-31-5" aria-label="Relación para Enunciado en cursiva">
+                    <option value="">Selecciona una opción</option>
+                    <option value="sinonimos">Sinónimos y palabras afines</option>
+                    <option value="definicion">Definición: explicación de qué es un diccionario</option>
+                    <option value="gramatica">Información gramatical: sustantivo masculino</option>
+                    <option value="ejemplo">Ejemplo de uso: enunciado en cursiva que utiliza diccionario</option>
+                    <option value="lema">Lema: palabra que encabeza el artículo</option>
+                    <option value="etimologia">Etimología: información sobre su origen</option>
+                  </select>
+                </div>
+              </div>
+              <div class="fila-relacion">
+                <div><strong>glosario, repertorio</strong></div>
+                <div>
+                  <select id="rel-31-6" aria-label="Relación para glosario, repertorio">
+                    <option value="">Selecciona una opción</option>
+                    <option value="lema">Lema: palabra que encabeza el artículo</option>
+                    <option value="etimologia">Etimología: información sobre su origen</option>
+                    <option value="sinonimos">Sinónimos y palabras afines</option>
+                    <option value="gramatica">Información gramatical: sustantivo masculino</option>
+                    <option value="definicion">Definición: explicación de qué es un diccionario</option>
+                    <option value="ejemplo">Ejemplo de uso: enunciado en cursiva que utiliza diccionario</option>
+                  </select>
+                </div>
+              </div>
+              <div class="acciones-fila">
+                <button type="button" class="btn-primario" id="btn-comp-31">Comprobar</button>
+                ${estado.preguntas.p3_1.intentos >= 1 && !estado.preguntas.p3_1.resuelta ? `<button type="button" class="btn-secundario" id="btn-sol-31">Ver solución</button>` : ""}
+              </div>
+              <div id="retro-p3_1"></div>
+            </div>
+
+            ${renderSeleccionUnica(
+              "p3_2",
+              "3.2. ¿Qué significa la abreviatura m.?",
+              [
+                { valor: "A", texto: "A. Palabra de significado múltiple." },
+                { valor: "B", texto: "B. Palabra de uso medieval." },
+                { valor: "C", texto: "C. Sustantivo de género masculino." },
+                { valor: "D", texto: "D. Sustantivo de género femenino." }
+              ],
+              "C",
+              {
+                A: "m. es información gramatical, no una marca de significado ni de época.",
+                B: "m. es información gramatical, no una marca de significado ni de época.",
+                D: "La marca de sustantivo femenino es f."
+              },
+              "Correcto, diccionario es un sustantivo masculino (el diccionario)."
+            )}
+
+            <div class="pregunta-bloque" id="bloque-p3_3">
+              <p class="pregunta-enunciado">3.3. Completá con una palabra.</p>
+              <label for="input-33">«Los distintos significados que un diccionario registra para una palabra se llaman...» (Pista: empieza con <em>a</em>).</label>
+              <input type="text" id="input-33" value="${escaparHTML(p3.texto)}" placeholder="Escribí la palabra" style="margin-top:8px;" />
+              <div class="acciones-fila">
+                <button type="button" class="btn-primario" id="btn-comp-33">Comprobar</button>
+                ${p3.intentos >= 1 && !p3.resuelta ? `<button type="button" class="btn-secundario" id="btn-sol-33">Ver solución</button>` : ""}
+              </div>
+              <div id="retro-p3_3"></div>
+            </div>
+
+            ${renderSeleccionUnica(
+              "p3_4",
+              "3.4. ¿Qué función cumple el texto en cursiva que dice que busquemos palabras que no comprendemos?",
+              [
+                { valor: "A", texto: "A. Explicar el origen histórico del término." },
+                { valor: "B", texto: "B. Mostrar la palabra en un contexto de uso." },
+                { valor: "C", texto: "C. Enumerar otros significados de la palabra." },
+                { valor: "D", texto: "D. Señalar la categoría gramatical del lema." }
+              ],
+              "B",
+              {
+                A: "El origen aparece debajo del lema.",
+                C: "Los sentidos se presentan mediante las etiquetas y sus definiciones.",
+                D: "La categoría se expresa con m."
+              },
+              "Es un ejemplo de uso, no otra definición."
+            )}
+
+            <div class="pregunta-bloque" id="bloque-p3_5">
+              <p class="pregunta-enunciado">3.5. Ordená las partes de un artículo sencillo inspirado en el DLE.</p>
+              ${ordenHTML}
+              <div class="acciones-fila">
+                <button type="button" class="btn-primario" id="btn-comp-35">Comprobar</button>
+                ${p5.intentos >= 1 && !p5.resuelta ? `<button type="button" class="btn-secundario" id="btn-sol-35">Ver solución</button>` : ""}
+              </div>
+              <div id="retro-p3_5"></div>
+            </div>
+
+            <div class="pregunta-bloque" id="bloque-p3_6">
+              <p class="pregunta-enunciado">3.6. Prepará el regreso a tu palabra.</p>
+              ${fichaInicialHTML}
+              <p style="margin-top:10px;"><strong>Pregunta sin necesidad de escribir otra ficha:</strong> ¿qué dos tipos de información no se solicitaron en la primera ficha y podrías añadir ahora?</p>
+              <div class="lista-opciones">
+                <label class="opcion-item"><input type="radio" name="p3_6" value="A" ${estado.preguntas.p3_6.seleccion === "A" ? "checked" : ""} /><span>A. La definición y un ejemplo de uso.</span></label>
+                <label class="opcion-item"><input type="radio" name="p3_6" value="B" ${estado.preguntas.p3_6.seleccion === "B" ? "checked" : ""} /><span>B. La categoría gramatical y la etimología.</span></label>
+                <label class="opcion-item"><input type="radio" name="p3_6" value="C" ${estado.preguntas.p3_6.seleccion === "C" ? "checked" : ""} /><span>C. La definición y un sinónimo.</span></label>
+                <label class="opcion-item"><input type="radio" name="p3_6" value="D" ${estado.preguntas.p3_6.seleccion === "D" ? "checked" : ""} /><span>D. Un sinónimo y un ejemplo de uso.</span></label>
+              </div>
+              <div class="acciones-fila">
+                <button type="button" class="btn-primario" id="btn-comp-36">Comprobar</button>
+                ${estado.preguntas.p3_6.intentos >= 1 && !estado.preguntas.p3_6.resuelta ? `<button type="button" class="btn-secundario" id="btn-sol-36">Ver solución</button>` : ""}
+              </div>
+              <div id="retro-p3_6"></div>
+            </div>
+
+            <div class="referencia-pantalla">
+              Fuentes: RAE-ASALE, <em>Diccionario de la lengua española</em>, 24.ª ed. (2026), entrada <em>diccionario</em>; RAE, <em>Diccionario del estudiante</em>, entrada <em>diccionario</em>.
+            </div>
+          </section>
+        `;
+      }
+
+      function renderAct4() {
+        const p42 = estado.preguntas.p4_2;
+        const p43 = estado.preguntas.p4_3;
+        const p44 = estado.preguntas.p4_4;
+
+        const filas43 = [
+          { id: "c1", texto: "Ordenan palabras alfabéticamente." },
+          { id: "c2", texto: "La elección personal de artistas determina qué voces aparecen." },
+          { id: "c3", texto: "La entrada observada contiene una abreviatura que identifica el género y la categoría." },
+          { id: "c4", texto: "Presentan definiciones de palabras." },
+          { id: "c5", texto: "Las ilustraciones de dos tintas forman parte esencial del proyecto editorial." }
+        ];
+
+        let tabla43 = "";
+        filas43.forEach((f) => {
+          const val = p43.seleccion[f.id] || "";
+          tabla43 += `<div class="fila-relacion">
+            <div>${f.texto}</div>
+            <div>
+              <select class="sel-43" data-fila43="${f.id}" aria-label="${f.texto}">
+                <option value="">Selecciona una opción</option>
+                <option value="DLE" ${val === "DLE" ? "selected" : ""}>DLE</option>
+                <option value="Mis primeras 80.000 palabras" ${val === "Mis primeras 80.000 palabras" ? "selected" : ""}>Mis primeras 80.000 palabras</option>
+                <option value="Ambos" ${val === "Ambos" ? "selected" : ""}>Ambos</option>
+              </select>
+            </div>
+          </div>`;
+        });
+
+        return `
+          <section class="tarjeta" aria-labelledby="tit-act4">
+            <h1 class="titulo-pantalla" id="tit-act4">Actividad 4. Un diccionario fuera de lo común</h1>
+            <p class="subtitulo-pantalla">Lectura de los prólogos de <em>Mis primeras 80.000 palabras</em></p>
+
+            <div class="cabecera-obra">
+              <div class="obra-icono-grande">${iconoSVG("mediavaca", 64)}</div>
+              <div class="cabecera-obra-info">
+                <h2>Mis primeras 80.000 palabras, Media Vaca (2005)</h2>
+                <p>«Dos palabritas», pp. 7-8; «Uso de este diccionario», pp. 9-11.</p>
+                <a class="btn-secundario" href="https://canallector.com/revista/3374-las-80-000-palabras-de-333-ilustradores-internacionales" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-block;padding:8px 14px;border-radius:8px;font-size:0.9rem;">Información de la obra</a>
+              </div>
+            </div>
+
+            <div class="cita-literal">
+              <p><strong>Dos palabritas (p. 7)</strong></p>
+              <p>Habrá quien diga, a la vista del título, que nos gusta hacer libros raros y embarcarnos en empresas imposibles. Así es, por supuesto: los libros fáciles se producen demasiado a menudo y hay que reservar las fuerzas para los difíciles. Nunca se debería entrar en un libro con la certeza de que se va a encontrar lo que ya se conoce.</p>
+              <p>Sin embargo, tampoco queremos engañar a nadie; digámoslo de una vez: en este libro no hay 80.000 palabras. En realidad, ¿cuántas palabras necesitamos saber?, ¿cuántas utilizamos? Si no recurrimos a la licencia poética, los números parecen más tristes: un hablante medio seguramente no emplea en su conversación diaria, plagada de muletillas, más allá de 300 palabras distintas; si es un académico, un catedrático, un crítico literario fino o un vendedor de enciclopedias, utilizará 500 o tal vez 1.000.</p>
+              <p>MIS PRIMERAS 80.000 PALABRAS es un ejercicio de optimismo y alegre erudición que ve la luz después de 160.000 horas de intenso tejemaneje lexicográfico. En definitiva, de esto es de lo que trata: hemos pedido a 333 artistas de más de treinta países que escogieran una palabra, su palabra favorita, y que realizaran una ilustración alusiva en formato cuadrado usando únicamente dos tintas. Asimismo se propuso a cada ilustrador que nos enviara la definición que le pareciera más interesante de entre las contenidas en cualquiera de los diccionarios a su alcance.</p>
+            </div>
+
+            <div class="cita-literal">
+              <p><strong>Dos palabritas (p. 8)</strong></p>
+              <p>Éste es, pues, un diccionario de palabras favoritas. No tiene una utilidad especial. Puede ser un libro de consulta, ¿por qué no?, pero también se puede leer como una novela en la que se describe un paisaje tan vasto como el mundo entero, y donde ocurren infinidad de cosas.</p>
+              <p>Para decir algo más sobre los propósitos de nuestro diccionario, copiamos a continuación una cita que acompañaba a la invitación que se envió a los colaboradores: la frase, debida seguramente a algún pensador inmortal (cuyo nombre, lamentablemente, no conseguimos recordar), decía más o menos lo siguiente:</p>
+              <p>«Sólo existen las cosas que nombramos.<br/>El mundo está hecho de palabras.<br/>Si aspiramos a crear un mundo mejor,<br/>¿por qué no usar las mejores palabras?»</p>
+              <p>A nadie le puede resultar muy difícil aceptar la idea de que el mundo que tenemos es un mundo mejorable, pero el pensador no aclara cuáles son esas palabras que sería preferible usar: ¿las que expresan bellas ideas o sentimientos?, ¿las que por su aspecto o por su pronunciación poseen un especial encanto o musicalidad?, ¿las que nos acompañan durante largo tiempo y forman parte de nuestros más profundos afectos? La del pensador cachazudo, como todas esas frases que parecen destinadas a ser grabadas en piedra, no representa más que una opinión personal. En este libro colectivo hemos juntado un buen montón de opiniones individuales para que cada cual saque sus propias conclusiones; y, con el deseo de que los lectores participen proponiendo sus propias palabras, hemos dejado un espacio en blanco al final del libro destinado a acoger sus aportaciones.</p>
+            </div>
+
+            <div class="cita-literal">
+              <p><strong>Uso de este diccionario (pp. 9-11)</strong></p>
+              <p>- Las palabras aparecen en el libro colocadas según el orden alfabético latino, cada una en su lengua de origen; en el caso de las palabras pertenecientes a alfabetos no latinos se ha utilizado la transcripción de su pronunciación [entre corchetes], que es la que el propio autor ha facilitado y que no necesariamente coincide con la del español. Aunque no sea muy habitual, se ha optado por adjudicar a cada palabra un único género, siempre en el sentido indicado por la ilustración (Asesino, Cohetera).</p>
+              <p>- Todas las definiciones han sido traducidas invariablemente al español. Se han resumido definiciones y notas de enciclopedia, y se han actualizado construcciones arcaicas con el fin de facilitar la lectura. En general se ha procurado respetar el estilo propio de cada diccionario, por lo que conviven definiciones muy técnicas (Bicicleta) con otras más literarias ([voz de lectura dudosa en la foto]).</p>
+              <p>- Se ha suprimido prácticamente toda la información referente a la clase de palabra y, salvo excepciones, a su nivel de uso y alcance geográfico ([primer ejemplo de lectura dudosa], Imbunche). Como regla general hemos prescindido de los ejemplos; se conservan cuando guardan alguna relación con la imagen, aunque sobre todo en este punto nos hemos dejado llevar por el capricho (ver definición de Capricho en este mismo libro). En algunos casos se proporciona la etimología (Antípodas, Narandj).</p>
+              <p>- En la mayoría de los casos se ha optado por ofrecer una única acepción para cada término; así se convino con los ilustradores. Sin embargo, en algunos casos, a éstos les ha interesado atender a las distintas significaciones de una misma palabra (Ombligo, Souffle).</p>
+            </div>
+
+            ${renderSeleccionUnica(
+              "p4_1",
+              "4.1. ¿Qué criterio se utilizó para elegir las palabras?",
+              [
+                { valor: "A", texto: "A. Las palabras más frecuentes en la conversación cotidiana." },
+                { valor: "B", texto: "B. Las palabras más antiguas que aparecían en los diccionarios." },
+                { valor: "C", texto: "C. Las palabras favoritas que propusieron los artistas invitados." },
+                { valor: "D", texto: "D. Las palabras más difíciles de representar mediante imágenes." }
+              ],
+              "C",
+              {
+                A: "El criterio no fue la frecuencia, antigüedad ni dificultad; el proyecto parte de elecciones personales.",
+                B: "El criterio no fue la frecuencia, antigüedad ni dificultad; el proyecto parte de elecciones personales.",
+                D: "El criterio no fue la frecuencia, antigüedad ni dificultad; el proyecto parte de elecciones personales."
+              },
+              "Correcto, son las preferencias de quienes participaron."
+            )}
+
+            <div class="pregunta-bloque" id="bloque-p4_2">
+              <p class="pregunta-enunciado">4.2. ¿Qué decisiones tomaron quienes elaboraron el libro? (Selección múltiple: elegí las tres afirmaciones que están respaldadas por los textos introductorios.)</p>
+              <div class="lista-opciones">
+                <label class="opcion-item"><input type="checkbox" name="p4_2" value="A" ${p42.seleccion.includes("A") ? "checked" : ""} /><span>A. Consultaron obras lexicográficas para seleccionar las definiciones.</span></label>
+                <label class="opcion-item"><input type="checkbox" name="p4_2" value="B" ${p42.seleccion.includes("B") ? "checked" : ""} /><span>B. Mantuvieron toda la información gramatical de cada fuente.</span></label>
+                <label class="opcion-item"><input type="checkbox" name="p4_2" value="C" ${p42.seleccion.includes("C") ? "checked" : ""} /><span>C. Propusieron que las ilustraciones se hicieran con dos tintas.</span></label>
+                <label class="opcion-item"><input type="checkbox" name="p4_2" value="D" ${p42.seleccion.includes("D") ? "checked" : ""} /><span>D. Seleccionaron exclusivamente palabras de origen castellano.</span></label>
+                <label class="opcion-item"><input type="checkbox" name="p4_2" value="E" ${p42.seleccion.includes("E") ? "checked" : ""} /><span>E. Conservaron las voces en sus lenguas de origen, con transcripciones cuando correspondía.</span></label>
+              </div>
+              <div class="acciones-fila">
+                <button type="button" class="btn-primario" id="btn-comp-42">Comprobar</button>
+                ${p42.intentos >= 1 && !p42.resuelta ? `<button type="button" class="btn-secundario" id="btn-sol-42">Ver solución</button>` : ""}
+              </div>
+              <div id="retro-p4_2"></div>
+            </div>
+
+            <div class="pregunta-bloque" id="bloque-p4_3">
+              <p class="pregunta-enunciado">4.3. Compará los dos diccionarios y seleccioná el que corresponda.</p>
+              ${tabla43}
+              <div class="acciones-fila">
+                <button type="button" class="btn-primario" id="btn-comp-43">Comprobar</button>
+                ${p43.intentos >= 1 && !p43.resuelta ? `<button type="button" class="btn-secundario" id="btn-sol-43">Ver solución</button>` : ""}
+              </div>
+              <div id="retro-p4_3"></div>
+            </div>
+
+            <div class="pregunta-bloque" id="bloque-p4_4">
+              <p class="pregunta-enunciado">4.4. Pregunta abierta: ¿Por qué pensás que una ilustración puede aportar una interpretación de una palabra y no solamente decorarla?</p>
+              <label for="input-44" class="fuente-nota" style="display:block;margin-bottom:6px;">Escribí tu respuesta:</label>
+              <textarea id="input-44" placeholder="Desarrollá tu idea...">${escaparHTML(p44.texto)}</textarea>
+              <div class="acciones-fila">
+                <button type="button" class="btn-primario" id="btn-comp-44">Revisar respuesta</button>
+              </div>
+              <div id="retro-p4_4"></div>
+            </div>
+
+            <div class="referencia-pantalla">
+              Fuente: Media Vaca (2005), <em>Mis primeras 80.000 palabras</em>, «Dos palabritas» (pp. 7-8) y «Uso de este diccionario» (pp. 9-11).
+            </div>
+          </section>
+        `;
+      }
+
+      function renderAct5() {
+        const p52 = estado.preguntas.p5_2;
+        const p53 = estado.preguntas.p5_3;
+
+        return `
+          <section class="tarjeta" aria-labelledby="tit-act5">
+            <h1 class="titulo-pantalla" id="tit-act5">Actividad 5. Una palabra, una ilustración</h1>
+            <p class="subtitulo-pantalla">Pluscuamperfecto: imagen, significado y gramática</p>
+
+            <div class="cabecera-obra pequena">
+              <div class="obra-icono-grande">${iconoSVG("mediavaca", 46)}</div>
+              <div class="cabecera-obra-info">
+                <h2>Mis primeras 80.000 palabras, p. 253 — Entrada <em>pluscuamperfecto</em></h2>
+                <p>¿Cómo se puede ilustrar una palabra que nombra un tiempo verbal? Observá el motivo visual del huevo y la gallina y leé la definición que aparece en el diccionario.</p>
+              </div>
+            </div>
+
+            <div class="tarjeta-sub" style="text-align:center;">
+              <div style="display:inline-block;padding:12px 18px;background:#FFFFFF;border:1.5px solid var(--borde-suave);border-radius:10px;">
+                ${iconoSVG("pluscuamperfecto", 180)}
+              </div>
+              <p class="fuente-nota" style="margin-top:8px;">Elaboración didáctica inspirada en el motivo del huevo y la gallina (no es obra de Laura Varsky).</p>
+              <div class="cita-literal" style="text-align:left;">
+                <p><strong>PLUSCUAMPERFECTO</strong></p>
+                <p>Pretérito pluscuamperfecto: «Tiempo verbal que expresa que una cosa estaba ya hecha, o podía estarlo, cuando otra se hizo».</p>
+                <p class="fuente-nota">Fuente: <em>Mis primeras 80.000 palabras</em>, p. 253. Ilustración original de la página: Laura Varsky.</p>
+              </div>
+            </div>
+
+            ${renderSeleccionUnica(
+              "p5_1",
+              "5.1. Comprendemos la definición — ¿Qué expresa el pretérito pluscuamperfecto?",
+              [
+                { valor: "A", texto: "A. Un hecho que sucede al mismo tiempo que otro." },
+                { valor: "B", texto: "B. Un hecho anterior a otro momento del pasado." },
+                { valor: "C", texto: "C. Un hecho que sucederá en un momento futuro." },
+                { valor: "D", texto: "D. Un hecho que ocurre en el momento presente." }
+              ],
+              "B",
+              {
+                A: "Fijate en la expresión «ya hecha», que señala anterioridad y no simultaneidad.",
+                C: "El punto de referencia de este tiempo verbal se sitúa en el pasado, no en el futuro ni en el presente.",
+                D: "El punto de referencia de este tiempo verbal se sitúa en el pasado, no en el futuro ni en el presente."
+              },
+              "El pretérito pluscuamperfecto sitúa un hecho anterior a otro momento del pasado."
+            )}
+
+            <div class="pregunta-bloque" id="bloque-p5_2">
+              <p class="pregunta-enunciado">5.2. De la palabra a la imagen — ¿Qué relación encontrás entre la ilustración y la definición del pretérito pluscuamperfecto?</p>
+              <label for="input-52" class="fuente-nota" style="display:block;margin-bottom:6px;">Escribí tu respuesta breve:</label>
+              <textarea id="input-52" placeholder="Escribí qué relación observás...">${escaparHTML(p52.texto)}</textarea>
+              <div class="acciones-fila">
+                <button type="button" class="btn-primario" id="btn-comp-52">Comprobar</button>
+              </div>
+              <div id="retro-p5_2"></div>
+            </div>
+
+            <div class="pregunta-bloque" id="bloque-p5_3">
+              <p class="pregunta-enunciado">5.3. ¿Cómo se construye el pluscuamperfecto?</p>
+              <p>Forma verbal vinculada a buscar palabras en el diccionario: <strong>había buscado</strong>.</p>
+              <div class="acciones-fila">
+                <button type="button" class="btn-secundario" id="btn-partes-53">Mostrar partes de la forma verbal</button>
+              </div>
+              <div id="esquema-53"></div>
+            </div>
+
+            ${renderSeleccionUnica(
+              "p5_4",
+              "5.4. Reconocemos el tiempo verbal — ¿Cuál de estas formas verbales está en pretérito pluscuamperfecto de indicativo?",
+              [
+                { valor: "A", texto: "A. buscaba" },
+                { valor: "B", texto: "B. he buscado" },
+                { valor: "C", texto: "C. había buscado" },
+                { valor: "D", texto: "D. busqué" }
+              ],
+              "C",
+              {
+                A: "Es pretérito imperfecto.",
+                B: "Es pretérito perfecto compuesto.",
+                D: "Es pretérito perfecto simple."
+              },
+              "Combina el imperfecto de haber con el participio de buscar; es el pluscuamperfecto."
+            )}
+
+            <div class="referencia-pantalla">
+              Fuente: Media Vaca (2005), <em>Mis primeras 80.000 palabras</em>, p. 253, entrada <em>pluscuamperfecto</em> (ilustración original: Laura Varsky).
+            </div>
+          </section>
+        `;
+      }
+
+      function renderAct6() {
+        const p61 = estado.preguntas.p6_1;
+        const p63a = estado.preguntas.p6_3a;
+        const p63b = estado.preguntas.p6_3b;
+        const p65 = estado.preguntas.p6_5;
+
+        return `
+          <section class="tarjeta" aria-labelledby="tit-act6">
+            <h1 class="titulo-pantalla" id="tit-act6">Actividad 6. Una palabra muy nuestra</h1>
+            <p class="subtitulo-pantalla">DEU: usos de <em>ta</em> y aféresis</p>
+
+            <div class="cabecera-obra">
+              <div class="obra-icono-grande">${iconoSVG("deu", 64)}</div>
+              <div class="cabecera-obra-info">
+                <h2>Diccionario del español del Uruguay (DEU), Academia Nacional de Letras (2011)</h2>
+                <p>Ediciones de la Banda Oriental. Entrada <em>«¡ta!»</em>.</p>
+                <a class="btn-primario" href="https://www.gub.uy/ministerio-educacion-cultura/academia-nacional-letras/espanol-del-uruguay/diccionario-del-espanol-del-uruguay" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-block;padding:8px 14px;border-radius:8px;font-size:0.9rem;">Acceder al DEU</a>
+              </div>
+            </div>
+
+            <p>En Uruguay utilizamos palabras y expresiones con sentidos diversos según el contexto y la entonación. Una de ellas es <em>ta</em>. El DEU presenta la entrada con información sobre su origen y tres usos.</p>
+
+            <div class="cita-literal">
+              <p><strong>¡ta!</strong> (Aféres. de está). interj. esp. ¡bárbaro! // 2. interj. esp. Indica el fin de un tema o la resolución de un problema que se tiene entre manos. <em>¡Ta!, ya me di cuenta.</em> // 3. interj. esp. Indica la búsqueda de asentimiento o conformidad del interlocutor ante una propuesta. <em>Estamos de acuerdo, ¿ta?</em> Uso: Se emplea con entonación interrogativa.</p>
+              <p class="fuente-nota">Fuente: Academia Nacional de Letras, <em>Diccionario del español del Uruguay</em>, entrada «¡ta!».</p>
+            </div>
+
+            <div class="pregunta-bloque" id="bloque-p6_1">
+              <p class="pregunta-enunciado">6.1. Relacioná la información del diccionario con cada uso de <em>ta</em>.</p>
+              <div class="fila-relacion">
+                <div><strong>«¡bárbaro!»</strong> (equivalencia que ofrece la primera acepción)</div>
+                <div>
+                  <select id="rel-61-1" aria-label="Relación para ¡bárbaro!">
+                    <option value="">Selecciona una opción</option>
+                    <option value="conformidad">Búsqueda de conformidad</option>
+                    <option value="valoracion">Valoración positiva</option>
+                    <option value="cierre">Resolución o cierre</option>
+                  </select>
+                </div>
+              </div>
+              <div class="fila-relacion">
+                <div><strong>«¡Ta!, ya me di cuenta»</strong> (ejemplo de uso de la segunda acepción)</div>
+                <div>
+                  <select id="rel-61-2" aria-label="Relación para ¡Ta!, ya me di cuenta">
+                    <option value="">Selecciona una opción</option>
+                    <option value="cierre">Resolución o cierre</option>
+                    <option value="conformidad">Búsqueda de conformidad</option>
+                    <option value="valoracion">Valoración positiva</option>
+                  </select>
+                </div>
+              </div>
+              <div class="fila-relacion">
+                <div><strong>«Estamos de acuerdo, ¿ta?»</strong> (ejemplo de uso de la tercera acepción)</div>
+                <div>
+                  <select id="rel-61-3" aria-label="Relación para Estamos de acuerdo, ¿ta?">
+                    <option value="">Selecciona una opción</option>
+                    <option value="valoracion">Valoración positiva</option>
+                    <option value="cierre">Resolución o cierre</option>
+                    <option value="conformidad">Búsqueda de conformidad</option>
+                  </select>
+                </div>
+              </div>
+              <div class="acciones-fila">
+                <button type="button" class="btn-primario" id="btn-comp-61">Comprobar</button>
+                ${p61.intentos >= 1 && !p61.resuelta ? `<button type="button" class="btn-secundario" id="btn-sol-61">Ver solución</button>` : ""}
+              </div>
+              <div id="retro-p6_1"></div>
+            </div>
+
+            ${renderSeleccionUnica(
+              "p6_2",
+              "6.2. ¿De qué palabra procede <em>ta</em>, según el DEU?",
+              [
+                { valor: "A", texto: "A. estaré" },
+                { valor: "B", texto: "B. estaba" },
+                { valor: "C", texto: "C. estando" },
+                { valor: "D", texto: "D. está" }
+              ],
+              "D",
+              {
+                A: "Compará las formas verbales y revisá qué indica la entrada del DEU.",
+                B: "Compará las formas verbales y revisá qué indica la entrada del DEU.",
+                C: "Compará las formas verbales y revisá qué indica la entrada del DEU."
+              },
+              "El propio artículo informa que se formó por aféresis de <em>está</em>."
+            )}
+
+            <div class="pregunta-bloque" id="bloque-p6_3">
+              <p class="pregunta-enunciado">6.3. Descubrí la aféresis.</p>
+              <p>Observá las formas <strong>está</strong> y <strong>ta</strong>. ¿Qué parte se eliminó de <em>está</em>?</p>
+              <div class="lista-opciones">
+                <label class="opcion-item"><input type="radio" name="p6_3a" value="A" ${p63a.seleccion === "A" ? "checked" : ""} /><span>A. El comienzo <em>es</em>.</span></label>
+                <label class="opcion-item"><input type="radio" name="p6_3a" value="B" ${p63a.seleccion === "B" ? "checked" : ""} /><span>B. La parte final <em>tá</em>.</span></label>
+                <label class="opcion-item"><input type="radio" name="p6_3a" value="C" ${p63a.seleccion === "C" ? "checked" : ""} /><span>C. El sonido de la <em>t</em>.</span></label>
+                <label class="opcion-item"><input type="radio" name="p6_3a" value="D" ${p63a.seleccion === "D" ? "checked" : ""} /><span>D. Ninguna de sus partes.</span></label>
+              </div>
+              <div class="acciones-fila">
+                <button type="button" class="btn-primario" id="btn-comp-63a">Comprobar</button>
+                ${p63a.intentos >= 1 && !p63a.resuelta ? `<button type="button" class="btn-secundario" id="btn-sol-63a">Ver solución</button>` : ""}
+              </div>
+              <div id="retro-p6_3a"></div>
+
+              <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--borde-suave);">
+                <p><a href="https://dle.rae.es/af%C3%A9resis" target="_blank" rel="noopener noreferrer">Consultar «aféresis» en el DLE</a></p>
+                <label for="input-63b">Completá: «La pérdida de sonidos iniciales se llama...»</label>
+                <input type="text" id="input-63b" value="${escaparHTML(p63b.texto)}" placeholder="Escribí el nombre de este fenómeno" style="margin-top:8px;" />
+                <div class="acciones-fila">
+                  <button type="button" class="btn-primario" id="btn-comp-63b">Comprobar</button>
+                  ${p63b.intentos >= 1 && !p63b.resuelta ? `<button type="button" class="btn-secundario" id="btn-sol-63b">Ver solución</button>` : ""}
+                </div>
+                <div id="retro-p6_3b"></div>
+              </div>
+            </div>
+
+            ${renderSeleccionUnica(
+              "p6_4",
+              "6.4. ¿Qué significa la abreviatura <em>esp.</em> en este diccionario?",
+              [
+                { valor: "A", texto: "A. Español." },
+                { valor: "B", texto: "B. Espontáneo." },
+                { valor: "C", texto: "C. Especializado." },
+                { valor: "D", texto: "D. Específico." }
+              ],
+              "B",
+              {
+                A: "Es una marca de estilo de uso espontáneo; no equivale a español ni significa que la palabra sea incorrecta.",
+                C: "Es una marca de estilo de uso espontáneo; no equivale a español ni significa que la palabra sea incorrecta.",
+                D: "Es una marca de estilo de uso espontáneo; no equivale a español ni significa que la palabra sea incorrecta."
+              },
+              "Es una marca de estilo de uso espontáneo; no equivale a español ni significa que la palabra sea incorrecta."
+            )}
+
+            <div class="pregunta-bloque" id="bloque-p6_5">
+              <p class="pregunta-enunciado">6.5. Oralidad: Leé en voz alta los dos ejemplos de uso del DEU. ¿En cuál de ellos el hablante espera que el otro confirme su acuerdo?</p>
+              <label for="input-65" class="fuente-nota" style="display:block;margin-bottom:6px;">Anotá tu observación tras leer en voz alta:</label>
+              <textarea id="input-65" placeholder="Escribí cuál de los ejemplos busca confirmación y cómo lo notaste al leer en voz alta...">${escaparHTML(p65.texto)}</textarea>
+              <div class="acciones-fila">
+                <button type="button" class="btn-primario" id="btn-comp-65">Revisar observación</button>
+              </div>
+              <div id="retro-p6_5"></div>
+            </div>
+
+            <div class="transicion-box">
+              <strong>Transición:</strong> Así como <em>ta</em> tiene usos que reconocemos en nuestras conversaciones, otras lenguas disponen de palabras que pueden resultar sorprendentes para quienes las descubren. Exploremos un diccionario japonés.
+            </div>
+
+            <div class="referencia-pantalla">
+              Fuente: Academia Nacional de Letras (2011), <em>Diccionario del español del Uruguay</em>, entrada «¡ta!»; RAE-ASALE, DLE, entrada <em>aféresis</em>.
+            </div>
+          </section>
+        `;
+      }
+
+      function renderAct7() {
+        return `
+          <section class="tarjeta" aria-labelledby="tit-act7">
+            <h1 class="titulo-pantalla" id="tit-act7">Actividad 7. Las cosas sin nombre</h1>
+            <p class="subtitulo-pantalla">Hanakotoba, diversidad lingüística y <em>yokomeshi</em></p>
+
+            <div class="cabecera-obra">
+              <div class="obra-icono-grande">${iconoSVG("hanakotoba", 64)}</div>
+              <div class="cabecera-obra-info">
+                <h2>Hanakotoba. El lenguaje de las flores. Pequeño diccionario japonés para las cosas sin nombre (Satori)</h2>
+                <p>Recopilado por Alex Pler. Introducción p. 11 y «Yokomeshi», p. 201.</p>
+                <a class="btn-secundario" href="https://alexpler.com/2019/05/13/yokomeshi-la-dificultad-de-expresarnos-en-otro-idioma/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-block;padding:8px 14px;border-radius:8px;font-size:0.9rem;">Artículo complementario del recopilador</a>
+              </div>
+            </div>
+
+            <div class="cita-literal">
+              <p><strong>Introducción (p. 11)</strong></p>
+              <p>Es extraño cuando descubrimos que una palabra de otro idioma expresa de manera escueta una imagen o una sensación para la que nosotros necesitamos muchas palabras. No se nos había ocurrido que pudiera existir un término exacto para ese concepto, pero otros sí lo pensaron en un idioma que no hablamos. Alguien se fijó en lo que nosotros preferimos pasar por alto.</p>
+              <p>El japonés tiene fama de ser un idioma ambiguo, y puede que sea cierto, pero también llega a ser muy preciso. Con este libro no pretendo recopilar palabras que se refieran a costumbres propias de la cultura japonesa y que, como son intraducibles, todos hemos adoptado (kimono, sushi, bonsái, geisha...), sino recoger palabras únicas que nos ilustran emociones, objetos y sucesos que todos hemos experimentado pero que hasta ahora no sabíamos cómo llamar.</p>
+              <p>Quizá si conociéramos todos los idiomas, nos conoceríamos mejor a nosotros mismos y al mundo que nos rodea.</p>
+            </div>
+
+            <div class="cita-literal">
+              <p><strong>Yokomeshi (p. 201)</strong></p>
+              <p><strong>Yokomeshi</strong><br/>横飯</p>
+              <p>La dificultad de expresarnos en un idioma que no es el nuestro.</p>
+              <p>Literalmente, «comer (飯) de lado (横)». Su uso es parecido a la expresión <em>Lost in translation</em> que popularizó la película del mismo título de Sofia Coppola.</p>
+            </div>
+
+            ${renderSeleccionUnica(
+              "p7_1",
+              "7.1. ¿Qué situación se aproxima al sentido presentado en el libro?",
+              [
+                { valor: "A", texto: "A. A alguien le cuesta explicar una idea en una lengua que está aprendiendo." },
+                { valor: "B", texto: "B. A alguien le cuesta elegir qué plato probar cuando visita un restaurante." },
+                { valor: "C", texto: "C. A alguien le cuesta recordar el nombre de una persona que recién conoce." },
+                { valor: "D", texto: "D. A alguien le cuesta concentrarse cuando hay muchas personas conversando." }
+              ],
+              "A",
+              {
+                B: "La explicación alude a la comunicación, no literalmente a una comida.",
+                C: "Son dificultades distintas; el elemento central es expresarse en otra lengua.",
+                D: "Son dificultades distintas; el elemento central es expresarse en otra lengua."
+              },
+              "Exacto, la situación se relaciona con la comunicación en una lengua diferente de la propia."
+            )}
+
+            ${renderSeleccionUnica(
+              "p7_2",
+              "7.2. ¿Qué conclusión podemos extraer?",
+              [
+                { valor: "A", texto: "A. Para expresar una experiencia es necesario que haya una sola palabra que la nombre." },
+                { valor: "B", texto: "B. Al traducir una palabra, basta con buscar un término que tenga exactamente el mismo sentido." },
+                { valor: "C", texto: "C. Una experiencia puede expresarse con varias palabras si no encontramos un equivalente exacto." },
+                { valor: "D", texto: "D. Los términos de distintas lenguas se diferencian por su forma, pero no por sus significados." }
+              ],
+              "C",
+              {
+                A: "La experiencia se puede expresar aunque no tenga un nombre específico.",
+                B: "A veces es preciso recurrir a una definición o explicación.",
+                D: "Las lenguas también pueden organizar sus significados de forma diferente."
+              },
+              "Una explicación también permite comunicar una experiencia."
+            )}
+
+            <div class="transicion-box">
+              <strong>Transición:</strong> Hanakotoba reúne términos del japonés: no son palabras inventadas para esta actividad. Aunque en español no siempre encontremos una sola palabra con el mismo significado, podemos explicar esas experiencias con varias palabras. Ahora vamos a hacer algo diferente: jugar a inventar palabras en español para nombrar situaciones de la vida cotidiana.
+            </div>
+
+            <div class="referencia-pantalla">
+              Fuente: Alex Pler (recop.), <em>Hanakotoba. El lenguaje de las flores. Pequeño diccionario japonés para las cosas sin nombre</em>, Satori, p. 11 y p. 201.
+            </div>
+          </section>
+        `;
+      }
+
+      function renderAct8() {
+        const g = estado.act8.guiado;
+        const prop = estado.act8.propio;
+
+        return `
+          <section class="tarjeta" aria-labelledby="tit-act8">
+            <h1 class="titulo-pantalla" id="tit-act8">Actividad 8. Laboratorio de neologismos: nuestro propio diccionario</h1>
+            <p class="subtitulo-pantalla">Creación léxica guiada, creación autónoma, artículo lexicográfico y diccionario colaborativo</p>
+
+            <p>Acabás de descubrir que distintas lenguas pueden nombrar experiencias de maneras diferentes. Ahora vamos a inventar palabras en español. Una palabra nueva o un significado nuevo para una palabra que ya existe puede ser un neologismo. Vamos a descubrir una forma de crear palabras y a elaborar nuestro propio diccionario.</p>
+
+            <h2 class="bloque-titulo">8.1. Jugamos a inventar una palabra</h2>
+            <div class="tarjeta-sub">
+              <p style="margin-top:0;"><strong>Definición:</strong> Ganas enormes de que empiece el recreo cuando faltan pocos minutos para que termine la clase.</p>
+              <p><strong>Consigna:</strong> Si tuvieras que nombrar esta sensación con una palabra nueva, ¿cuál inventarías? Elegí dos palabras relacionadas con la definición y combinalas para crear una nueva.</p>
+
+              <div class="fila-relacion">
+                <div>
+                  <label for="g81-primera"><strong>Primera palabra</strong></label>
+                  <input type="text" id="g81-primera" value="${escaparHTML(g.primera)}" placeholder="Ej.: recreo" style="margin-top:6px;" />
+                </div>
+                <div>
+                  <label for="g81-segunda"><strong>Segunda palabra</strong></label>
+                  <input type="text" id="g81-segunda" value="${escaparHTML(g.segunda)}" placeholder="Ej.: ganas" style="margin-top:6px;" />
+                </div>
+              </div>
+
+              <label for="g81-creada" style="display:block;margin-top:12px;"><strong>Palabra creada</strong></label>
+              <input type="text" id="g81-creada" value="${escaparHTML(g.creada)}" placeholder="Escribí tu palabra nueva" style="margin-top:6px;" />
+
+              <div class="acciones-fila">
+                <button type="button" class="btn-primario" id="btn-comp-81">Comprobar</button>
+                <button type="button" class="btn-suave" id="btn-pista-81">Pista</button>
+                ${g.intentado ? `<button type="button" class="btn-secundario" id="btn-sol-81">Ver una posible solución</button>` : ""}
+              </div>
+              <div id="retro-81"></div>
+            </div>
+
+            <h2 class="bloque-titulo">8.2. Del neologismo al diccionario</h2>
+            <div class="tarjeta-sub">
+              <div class="cita-literal" style="margin-top:0;">
+                <p><strong>recreganas</strong></p>
+                <p>(De <em>recreo</em> y <em>ganas</em>).</p>
+                <p>f. pl. Ganas enormes de que empiece el recreo cuando faltan pocos minutos para que termine la clase.</p>
+                <p><em>Con tantas recreganas, nadie dejaba de mirar el reloj.</em></p>
+              </div>
+              <p class="fuente-nota">Aclaración: se trata de una palabra inventada para esta actividad (neologismo didáctico), no de una entrada del DLE.</p>
+              <div class="acciones-fila">
+                <button type="button" class="btn-secundario" id="btn-partes-82">Reconocer las partes</button>
+              </div>
+              <div id="partes-82"></div>
+            </div>
+
+            <h2 class="bloque-titulo">8.3. Inventá tu propia palabra</h2>
+            <div class="tarjeta-sub">
+              <p style="margin-top:0;"><strong>Consigna de producción:</strong> Pensá en una sensación o una situación cotidiana que te gustaría nombrar con una sola palabra. Cuanto más específica sea la situación, más fácil te resultará inventar una palabra nueva para nombrarla. Elegí dos palabras relacionadas con ella, combinalas y completá su entrada de diccionario siguiendo el modelo.</p>
+              <p>Podés trabajar individualmente o en equipo, según la indicación de tu docente. No hace falta demostrar que la sensación carece de nombre en español. Si te cuesta encontrar dos palabras para combinar, probá con otra situación. La lectura de <em>Hanakotoba</em> sirve de inspiración, no es necesario traducir o recrear una palabra japonesa.</p>
+
+              <label for="p83-lema" style="display:block;margin-top:10px;"><strong>Palabra inventada (lema)</strong></label>
+              <input type="text" id="p83-lema" value="${escaparHTML(prop.lema)}" placeholder="Escribí tu neologismo" />
+
+              <label for="p83-origen" style="display:block;margin-top:10px;"><strong>Palabras que usaste para crearla (origen/formación)</strong></label>
+              <input type="text" id="p83-origen" value="${escaparHTML(prop.origen)}" placeholder="Ej.: De sueño y madrugada" />
+
+              <label for="p83-categoria" style="display:block;margin-top:10px;"><strong>Categoría gramatical</strong></label>
+              <select id="p83-categoria" style="width:100%;max-width:420px;margin-top:4px;">
+                <option value="">Selecciona una opción</option>
+                <option value="sustantivo masculino singular (m.)" ${prop.categoria === "sustantivo masculino singular (m.)" ? "selected" : ""}>Sustantivo masculino singular (m.)</option>
+                <option value="sustantivo femenino singular (f.)" ${prop.categoria === "sustantivo femenino singular (f.)" ? "selected" : ""}>Sustantivo femenino singular (f.)</option>
+                <option value="sustantivo masculino plural (m. pl.)" ${prop.categoria === "sustantivo masculino plural (m. pl.)" ? "selected" : ""}>Sustantivo masculino plural (m. pl.)</option>
+                <option value="sustantivo femenino plural (f. pl.)" ${prop.categoria === "sustantivo femenino plural (f. pl.)" ? "selected" : ""}>Sustantivo femenino plural (f. pl.)</option>
+                <option value="adjetivo (adj.)" ${prop.categoria === "adjetivo (adj.)" ? "selected" : ""}>Adjetivo (adj.)</option>
+                <option value="verbo (v.)" ${prop.categoria === "verbo (v.)" ? "selected" : ""}>Verbo (v.)</option>
+                <option value="otra categoría" ${prop.categoria === "otra categoría" ? "selected" : ""}>Otra</option>
+                <option value="no sé todavía para revisión" ${prop.categoria === "no sé todavía para revisión" ? "selected" : ""}>No sé todavía para revisión</option>
+              </select>
+
+              <label for="p83-definicion" style="display:block;margin-top:10px;"><strong>Definición: ¿qué significa?</strong></label>
+              <textarea id="p83-definicion" placeholder="Explicá claramente qué significa el neologismo">${escaparHTML(prop.definicion)}</textarea>
+
+              <label for="p83-ejemplo" style="display:block;margin-top:10px;"><strong>Ejemplo de uso: escribí un enunciado en el que aparezca tu palabra</strong></label>
+              <textarea id="p83-ejemplo" placeholder="Escribí una oración de ejemplo">${escaparHTML(prop.ejemplo)}</textarea>
+
+              <label for="p83-ilustracion" style="display:block;margin-top:10px;"><strong>Opcional: idea para una ilustración propia</strong></label>
+              <input type="text" id="p83-ilustracion" value="${escaparHTML(prop.ilustracion)}" placeholder="Describí una posible ilustración (opcional)" />
+
+              <div class="prev-editorial" id="prev-83"></div>
+
+              <div class="acciones-fila">
+                <button type="button" class="btn-primario" id="btn-revisar-83">Revisar mi artículo</button>
+                <button type="button" class="btn-secundario" id="btn-copiar-83">Copiar artículo</button>
+                <button type="button" class="btn-secundario" id="btn-txt-83">Descargar artículo (.txt)</button>
+              </div>
+              <div id="revision-83"></div>
+              <div id="copia-83-area"></div>
+            </div>
+
+            <h2 class="bloque-titulo">8.4. Nuestro diccionario colectivo</h2>
+            <div class="tarjeta-sub">
+              <p style="margin-top:0;"><strong>Compartir:</strong> Tu palabra formará parte del diccionario de tu grupo. Copiá o descargá el artículo y compartilo en el muro, documento o lugar que indique tu docente. Lean las propuestas, compárenlas y acuerden cómo ordenar y presentar el diccionario.</p>
+              <p style="margin-bottom:0;">Pueden acordar si suman una ilustración original con dos tintas y un prólogo colectivo que explique los criterios elegidos, y conversar entre todos si las palabras ya existen antes de afirmar que son nuevas.</p>
+            </div>
+
+            <div class="referencia-pantalla">
+              Elaboración didáctica del laboratorio de neologismos (ejemplo didáctico <em>recreganas</em>). El espacio colectivo se gestiona en el ámbito de clase que indique el docente.
+            </div>
+          </section>
+        `;
+      }
+
+      function actualizarPrevisualizacion83() {
+        const prev = document.getElementById("prev-83");
+        if (!prev) return;
+        const prop = estado.act8.propio;
+        const lema = prop.lema.trim();
+        const origen = prop.origen.trim();
+        const cat = prop.categoria.trim();
+        const def = prop.definicion.trim();
+        const ej = prop.ejemplo.trim();
+        const ilu = prop.ilustracion.trim();
+
+        const faltantes = [];
+        if (!lema) faltantes.push("palabra inventada");
+        if (!origen) faltantes.push("origen/formación");
+        if (!cat) faltantes.push("categoría gramatical");
+        if (!def) faltantes.push("definición");
+        if (!ej) faltantes.push("ejemplo de uso");
+
+        prev.innerHTML = `
+          <div style="font-size:0.82rem;font-weight:700;color:var(--texto-secundario);text-transform:uppercase;margin-bottom:6px;">Previsualización editorial en vivo</div>
+          <div>
+            <span class="prev-lema">${lema ? escaparHTML(lema) : "(Sin lema todavía)"}</span>
+            ${origen ? `<span class="prev-origen">(${escaparHTML(origen)})</span>` : ""}
+          </div>
+          ${cat ? `<div class="prev-cat">${escaparHTML(cat)}</div>` : ""}
+          <p style="margin:6px 0;">${def ? escaparHTML(def) : "(Definición pendiente)"}</p>
+          ${ej ? `<p class="prev-ejemplo">${escaparHTML(ej)}</p>` : ""}
+          ${ilu ? `<p class="fuente-nota" style="margin-top:8px;"><strong>Idea de ilustración:</strong> ${escaparHTML(ilu)}</p>` : ""}
+          ${faltantes.length ? `<p class="fuente-nota" style="margin-top:10px;color:var(--aviso-texto);">Campos por completar para la entrada completa: ${faltantes.join(", ")}.</p>` : ""}
+        `;
+      }
+
+      function textoArticulo83() {
+        const prop = estado.act8.propio;
+        const lineas = [
+          prop.lema || "(Sin lema)",
+          prop.origen ? `(${prop.origen})` : "(Sin origen indicado)",
+          prop.categoria ? `${prop.categoria}. ${prop.definicion || ""}` : (prop.definicion || "(Sin definición)"),
+          prop.ejemplo || "(Sin ejemplo de uso)"
+        ];
+        if (prop.ilustracion.trim()) {
+          lineas.push(`Idea de ilustración: ${prop.ilustracion.trim()}`);
+        }
+        return lineas.join("
+");
+      }
+
+      function renderAct9() {
+        const a1 = estado.act1;
+        const f = estado.act9.ficha;
+        const art = estado.act9.articulo;
+
+        const fichaInicialHTML = `<div class="ficha-lectura">
+          <p><strong>Tu ficha inicial de la actividad 1 (solo lectura):</strong></p>
+          <p><strong>Palabra elegida:</strong> ${escaparHTML(a1.palabra || "(No registrada en la ficha digital; si la anotaste en papel, ingresala en tu ficha de investigación)")}</p>
+          <p><strong>Definición inicial:</strong> ${escaparHTML(a1.definicion || "—")}</p>
+          <p><strong>Sinónimo inicial:</strong> ${escaparHTML(a1.sinonimo || "—")}</p>
+          <p><strong>Ejemplo inicial:</strong> ${escaparHTML(a1.ejemplo || "—")}</p>
+        </div>`;
+
+        let fuentesInputs = "";
+        f.fuentes.forEach((ft, idx) => {
+          fuentesInputs += `<div style="margin-top:8px;">
+            <label for="f9-fuente-${idx}" class="fuente-nota">Fuente ${idx + 1} (título, enlace y fecha de consulta):</label>
+            <input type="text" id="f9-fuente-${idx}" class="f9-fuente-input" data-idx="${idx}" value="${escaparHTML(ft)}" placeholder="Ej.: DLE, https://dle.rae.es/..., consultado el 17/12/2026" />
+          </div>`;
+        });
+
+        return `
+          <section class="tarjeta" aria-labelledby="tit-act9">
+            <h1 class="titulo-pantalla" id="tit-act9">Actividad 9. La historia de una palabra</h1>
+            <p class="subtitulo-pantalla">Artículo individual de divulgación lingüística sobre la palabra elegida al comienzo</p>
+
+            <p>Las palabras también tienen una historia. Algunas proceden de lenguas que estuvieron en contacto con el español; otras cambiaron de significado con el paso del tiempo o se relacionan con personas, lugares y acontecimientos. Los diccionarios nos permiten descubrir parte de esas historias. En esta actividad vas a investigar la palabra que elegiste al principio y a transformar lo que descubras en un pequeño artículo para que otros lectores conozcan su origen y sus usos.</p>
+
+            <h2 class="bloque-titulo">9.1. Leé dos artículos de divulgación lingüística</h2>
+            <p><strong>Consigna de lectura:</strong> Leé la entrada dedicada a <em>sándwich</em> en el primer artículo. En el segundo, leé la introducción y el apartado sobre <em>cancha</em>. Prestá atención a cómo se desarrolla la explicación: qué información se obtiene de las fuentes, cómo se incorpora al texto y qué datos permiten relacionar la historia de la palabra con su significado y sus usos. (Si los enlaces no se pueden abrir, consultá los artículos con ayuda de tu docente.)</p>
+
+            <div class="galeria-obras">
+              <article class="obra-card">
+                <div>
+                  <h3 class="obra-titulo">9 palabras cuyo origen cuenta una historia</h3>
+                  <p class="obra-desc">Ana Bulnes · Matador Español · 19/11/2018</p>
+                  <div class="acciones-fila">
+                    <a class="btn-secundario" href="https://matadornetwork.com/es/9-palabras-cuyo-origen-cuenta-una-historia/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;padding:7px 12px;border-radius:8px;font-size:0.88rem;">Leer artículo</a>
+                  </div>
+                </div>
+              </article>
+              <article class="obra-card">
+                <div>
+                  <h3 class="obra-titulo">11 palabras del español provenientes de lenguas indígenas</h3>
+                  <p class="obra-desc">Ana Bulnes · Matador Español · 23/04/2019</p>
+                  <div class="acciones-fila">
+                    <a class="btn-secundario" href="https://matadornetwork.com/es/palabras-que-provienen-de-lenguas-indigenas/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;padding:7px 12px;border-radius:8px;font-size:0.88rem;">Leer artículo</a>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            ${renderSeleccionUnica(
+              "p9_1",
+              "Pregunta 1. ¿Qué tienen en común ambos artículos?",
+              [
+                { valor: "A", texto: "A. Reúnen palabras para ordenarlas únicamente según su primera letra." },
+                { valor: "B", texto: "B. Presentan y desarrollan información sobre el origen de determinadas palabras." },
+                { valor: "C", texto: "C. Proponen que los lectores inventen términos a partir de definiciones." },
+                { valor: "D", texto: "D. Explican las razones personales por las que sus autores eligieron sus palabras favoritas." }
+              ],
+              "B",
+              {
+                A: "Un orden alfabético no es el propósito de esos textos.",
+                C: "Trabajan con voces que ya existen.",
+                D: "Se centran en información lingüística, aunque la autora adopte a veces un tono personal y humorístico."
+              },
+              "Explican el origen de diversas voces a un público amplio."
+            )}
+
+            ${renderSeleccionUnica(
+              "p9_2",
+              "Pregunta 2. En el caso de <em>sandwich</em>, ¿por qué es importante presentar la anécdota del conde como una historia que se cuenta y no como un acontecimiento totalmente comprobado?",
+              [
+                { valor: "A", texto: "A. Porque la anécdota permite determinar por sí sola el origen exacto de la palabra." },
+                { valor: "B", texto: "B. Porque lo importante es conocer la anécdota y no cómo el término se incorporó al español." },
+                { valor: "C", texto: "C. Porque una historia difundida muchas veces adquiere el mismo valor que un dato comprobado." },
+                { valor: "D", texto: "D. Porque debemos distinguir los datos documentados de las historias cuya certeza es limitada." }
+              ],
+              "D",
+              {
+                A: "La anécdota no demuestra por sí sola el origen exacto.",
+                B: "También importa la información etimológica documentada.",
+                C: "La difusión de una historia no garantiza su veracidad."
+              },
+              "Una leyenda no tiene el mismo grado de certeza que un dato documentado. Podés consultar también <a href="https://dle.rae.es/s%C3%A1ndwich" target="_blank" rel="noopener noreferrer">la entrada «sándwich» en el DLE</a>."
+            )}
+
+            <h2 class="bloque-titulo">9.2. De la entrada de diccionario al artículo</h2>
+            <p><strong>Consigna:</strong> Compará cómo aparece la información sobre el origen de <em>cancha</em> en el diccionario y cómo se desarrolla en el artículo de divulgación. Abrí las dos fuentes (en el DLE, revisá la primera entrada, <em>cancha¹</em>, de origen quechua).</p>
+            <div class="acciones-fila">
+              <a class="btn-primario" href="https://dle.rae.es/cancha" target="_blank" rel="noopener noreferrer" style="text-decoration:none;padding:9px 14px;border-radius:8px;font-size:0.9rem;">Abrir «cancha» en el DLE</a>
+              <a class="btn-secundario" href="https://matadornetwork.com/es/palabras-que-provienen-de-lenguas-indigenas/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;padding:9px 14px;border-radius:8px;font-size:0.9rem;">Abrir artículo de Ana Bulnes</a>
+            </div>
+
+            ${renderSeleccionUnica(
+              "p9_3",
+              "Pregunta 3. ¿Qué diferencia hay entre las dos formas de presentar la información?",
+              [
+                { valor: "A", texto: "A. La primera concentra los datos; la segunda los desarrolla mediante enunciados relacionados." },
+                { valor: "B", texto: "B. La primera presenta definiciones; la segunda se limita a enumerar las palabras." },
+                { valor: "C", texto: "C. La primera ofrece solo información histórica; la segunda se limita a señalar la categoría gramatical." },
+                { valor: "D", texto: "D. La primera explica la etimología sin abreviaturas; la segunda se organiza como una ficha." }
+              ],
+              "A",
+              {
+                B: "Revisá cómo organiza la información una entrada de diccionario frente a un texto de divulgación.",
+                C: "Revisá cómo organiza la información una entrada de diccionario frente a un texto de divulgación.",
+                D: "Revisá cómo organiza la información una entrada de diccionario frente a un texto de divulgación."
+              },
+              "Una entrada lexicográfica organiza información de manera condensada mediante convenciones; un artículo de divulgación selecciona, explica y conecta esos datos para que un lector pueda comprenderlos."
+            )}
+
+            ${renderSeleccionUnica(
+              "p9_4",
+              "Pregunta 4. ¿Cómo desarrolla el artículo la información etimológica de <em>cancha</em>?",
+              [
+                { valor: "A", texto: "A. La presenta mediante una abreviatura propia de los diccionarios." },
+                { valor: "B", texto: "B. La relaciona únicamente con una preferencia personal de la autora." },
+                { valor: "C", texto: "C. Explica su procedencia del quechua y la relaciona con la palabra que usamos en español." },
+                { valor: "D", texto: "D. Sustituye la información sobre el origen por una lista de palabras semejantes." }
+              ],
+              "C",
+              {
+                A: "El artículo desarrolla los datos en un texto.",
+                B: "La explicación se apoya en información lingüística, no en preferencias personales.",
+                D: "El propósito es explicar el origen."
+              },
+              "La autora desarrolla la procedencia y el significado de la voz quechua y su vínculo con el uso actual."
+            )}
+
+            <h2 class="bloque-titulo">9.3. Investigá la palabra que elegiste al comienzo</h2>
+            ${fichaInicialHTML}
+            <p><strong>Consigna:</strong> Recuperá tu palabra y consultá el DLE u otro diccionario apropiado para conocer su origen, significado y usos. Contrastá, cuando sea posible, la información con otra fuente fiable. Si tu palabra no aparece en el DLE, probá con el DEU u otros repertorios adecuados; si no encontrás una etimología documentada, consultá otra fuente y explicá con honestidad qué se desconoce. No inventes una historia ni interpretes asociaciones sonoras como pruebas de su origen.</p>
+            <div class="acciones-fila">
+              <a class="btn-secundario" href="https://dle.rae.es/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;padding:8px 14px;border-radius:8px;font-size:0.9rem;">Consultar DLE</a>
+              <a class="btn-secundario" href="https://www.gub.uy/ministerio-educacion-cultura/academia-nacional-letras/espanol-del-uruguay/diccionario-del-espanol-del-uruguay" target="_blank" rel="noopener noreferrer" style="text-decoration:none;padding:8px 14px;border-radius:8px;font-size:0.9rem;">Consultar DEU</a>
+            </div>
+
+            <div class="tarjeta-sub" id="seccion-ficha-93">
+              <h3 class="sub-titulo" style="margin-top:0;">Ficha de investigación (notas previas a la redacción)</h3>
+
+              <label for="f9-palabra"><strong>1. Palabra que elegiste</strong></label>
+              <input type="text" id="f9-palabra" value="${escaparHTML(f.palabra || a1.palabra)}" placeholder="Ingresá la palabra de la actividad 1" />
+
+              <label for="f9-etimologia" style="display:block;margin-top:10px;"><strong>2. Información etimológica</strong> (lengua de procedencia, forma anterior y significado de esa forma, si la fuente los proporciona)</label>
+              <textarea id="f9-etimologia" placeholder="Anotá lengua de origen, forma anterior y sentido documentado...">${escaparHTML(f.etimologia)}</textarea>
+
+              <label for="f9-historia" style="display:block;margin-top:10px;"><strong>3. Historia o recorrido de la palabra</strong> (contacto entre lenguas, cambios de forma o significado, datos históricos, culturales o regionales respaldados)</label>
+              <textarea id="f9-historia" placeholder="Anotá solo lo que puedas respaldar en las fuentes...">${escaparHTML(f.historia)}</textarea>
+
+              <label for="f9-uso" style="display:block;margin-top:10px;"><strong>4. Uso actual</strong> (significado hoy, situaciones, regiones o ámbitos, sentidos y posible ejemplo de uso con su procedencia)</label>
+              <textarea id="f9-uso" placeholder="Anotá usos actuales y ejemplos encontrados en fuentes...">${escaparHTML(f.uso)}</textarea>
+
+              <div style="margin-top:10px;">
+                <strong>5. Diccionarios y otras fuentes consultadas</strong> (título, enlace y fecha de consulta)
+                ${fuentesInputs}
+                <div class="acciones-fila">
+                  <button type="button" class="btn-suave" id="btn-agregar-fuente-93">Añadir otra fuente</button>
+                  <button type="button" class="btn-primario" id="btn-revisar-93">Revisar investigación</button>
+                </div>
+              </div>
+              <div id="revision-93"></div>
+            </div>
+
+            <h2 class="bloque-titulo">9.4. Planificá y escribí un artículo breve de divulgación lingüística</h2>
+            <div class="tarjeta-sub" id="seccion-articulo-94">
+              <p style="margin-top:0;"><strong>Consigna:</strong> Escribí un artículo de divulgación lingüística sobre la palabra que elegiste en la primera actividad, para que otros lectores conozcan su origen, su historia y sus usos. Tomá como referencia los dos artículos de Matador Español que acabás de explorar y la información que investigaste en los diccionarios.</p>
+              <p>Tu artículo debe tener un título atractivo y una breve introducción en la que presentes los diccionarios en general: podés explicar para qué sirven, mencionar algunos de los distintos tipos que conociste durante el recorrido o incluir un dato comprobado de su historia. A continuación, introducí tu palabra como un caso particular de lo que podemos descubrir mediante esas obras.</p>
+              <p>En el desarrollo, explicá con tus propias palabras su origen etimológico y su historia. Comentá qué significa actualmente y cómo o en qué contextos se emplea. Si encontraste una transformación de su significado, una particularidad cultural, una expresión relacionada o algún otro dato interesante, podés incorporarlo. Cerrá el texto con una observación que recupere lo que esa palabra permite conocer sobre la lengua y su historia.</p>
+              <p>Escribí en párrafos, como un texto destinado a lectores que no conocen previamente estos datos. No presentes una lista de información, no copies la entrada del diccionario y no incluyas los motivos personales por los que elegiste la palabra. Indica al final las fuentes consultadas. (Extensión orientativa: entre 120 y 180 palabras, aproximadamente tres párrafos.)</p>
+
+              <div class="acciones-fila">
+                <button type="button" class="btn-suave" id="btn-ayuda-94">Ayuda de organización</button>
+                <button type="button" class="btn-suave" id="btn-apoyo-intro-94">Apoyo histórico para la introducción</button>
+              </div>
+              <div id="ayuda-94-panel"></div>
+              <div id="apoyo-intro-94-panel"></div>
+
+              <label for="art9-titulo" style="display:block;margin-top:14px;"><strong>Título del artículo</strong></label>
+              <input type="text" id="art9-titulo" value="${escaparHTML(art.titulo)}" placeholder="Escribí un título atractivo" />
+
+              <label for="art9-texto" style="display:block;margin-top:12px;"><strong>Redacción del artículo (en párrafos)</strong></label>
+              <textarea id="art9-texto" class="amplio" placeholder="Escribí aquí tu artículo de divulgación lingüística en párrafos...">${escaparHTML(art.texto)}</textarea>
+              <div class="fuente-nota" id="contador-palabras-94" style="margin-top:4px;"></div>
+
+              <label for="art9-fuentes" style="display:block;margin-top:12px;"><strong>Fuentes consultadas al final del artículo</strong></label>
+              <textarea id="art9-fuentes" style="min-height:80px;" placeholder="Indicá los diccionarios o fuentes consultadas">${escaparHTML(art.fuentes)}</textarea>
+
+              <div class="acciones-fila">
+                <button type="button" class="btn-primario" id="btn-revisar-94">Revisar mi artículo</button>
+                <button type="button" class="btn-suave" id="btn-volver-notas-94">Volver a mis notas</button>
+                <button type="button" class="btn-suave" id="btn-continuar-94">Continuar editando</button>
+                <button type="button" class="btn-secundario" id="btn-copiar-94">Copiar artículo</button>
+                <button type="button" class="btn-secundario" id="btn-txt-94">Descargar artículo (.txt)</button>
+              </div>
+
+              <div id="revision-94"></div>
+              <div id="copia-94-area"></div>
+            </div>
+
+            <div class="referencia-pantalla">
+              Modelos de divulgación: Ana Bulnes, <em>Matador Español</em> (19/11/2018 y 23/04/2019); consultas lexicográficas en DLE (RAE-ASALE) y DEU (Academia Nacional de Letras).
+            </div>
+          </section>
+        `;
+      }
+
+      function contarPalabras(texto) {
+        const limpio = String(texto || "").trim();
+        if (!limpio) return 0;
+        return limpio.split(/\s+/).length;
+      }
+
+      function actualizarContador94() {
+        const el = document.getElementById("contador-palabras-94");
+        if (!el) return;
+        const n = contarPalabras(estado.act9.articulo.texto);
+        el.textContent = `Contador orientativo de palabras del cuerpo del artículo: ${n} palabras (orientación: entre 120 y 180 palabras).`;
+      }
+
+      function textoArticulo94Completo() {
+        const art = estado.act9.articulo;
+        return [
+          art.titulo.trim() || "(Sin título)",
+          art.texto.trim() || "(Sin texto)",
+          art.fuentes.trim() ? `Fuentes consultadas:
+${art.fuentes.trim()}` : "Fuentes consultadas: (no indicadas)"
+        ].join("
+
+");
+      }
+
+      function renderCierre() {
+        const criterios = [
+          { id: "c1", texto: "Reconocer las partes de un artículo lexicográfico." },
+          { id: "c2", texto: "Distinguir una definición de un ejemplo y de una etimología." },
+          { id: "c3", texto: "Explicar una diferencia entre los diccionarios explorados." },
+          { id: "c4", texto: "Reconocer que una palabra puede tener distintos sentidos según el contexto." },
+          { id: "c5", texto: "Crear una palabra y escribir una entrada de diccionario." },
+          { id: "c6", texto: "Consultar fuentes y explicar en un artículo el origen, la historia y los usos de una palabra." }
+        ];
+
+        let autoHTML = "";
+        criterios.forEach((c) => {
+          const val = estado.cierre.autoeval[c.id] || "";
+          autoHTML += `<div class="autoeval-fila">
+            <span>${c.texto}</span>
+            <div class="autoeval-opciones">
+              <label><input type="radio" name="auto-${c.id}" value="Puedo hacerlo" ${val === "Puedo hacerlo" ? "checked" : ""} /> Puedo hacerlo</label>
+              <label><input type="radio" name="auto-${c.id}" value="Necesito seguir practicando" ${val === "Necesito seguir practicando" ? "checked" : ""} /> Necesito seguir practicando</label>
+            </div>
+          </div>`;
+        });
+
+        return `
+          <section class="tarjeta" aria-labelledby="tit-cierre">
+            <h1 class="titulo-pantalla" id="tit-cierre">Cierre. Lo que descubrimos</h1>
+            <p class="subtitulo-pantalla">Síntesis del recorrido, autoevaluación y recuperación de producciones</p>
+
+            <div class="galeria-obras">
+              <article class="obra-card">
+                <div class="obra-icono">${iconoSVG("dle", 44)}</div>
+                <div>
+                  <h2 class="obra-titulo">DLE</h2>
+                  <p class="obra-desc">Un diccionario general que ayuda a consultar significados, datos gramaticales y orígenes.</p>
+                </div>
+              </article>
+              <article class="obra-card">
+                <div class="obra-icono">${iconoSVG("mediavaca", 44)}</div>
+                <div>
+                  <h2 class="obra-titulo">Mis primeras 80.000 palabras</h2>
+                  <p class="obra-desc">Diccionario ilustrado de palabras elegidas por artistas.</p>
+                </div>
+              </article>
+              <article class="obra-card">
+                <div class="obra-icono">${iconoSVG("deu", 44)}</div>
+                <div>
+                  <h2 class="obra-titulo">DEU</h2>
+                  <p class="obra-desc">Diccionario diferencial que registra usos del español del Uruguay.</p>
+                </div>
+              </article>
+              <article class="obra-card">
+                <div class="obra-icono">${iconoSVG("hanakotoba", 44)}</div>
+                <div>
+                  <h2 class="obra-titulo">Hanakotoba</h2>
+                  <p class="obra-desc">Repertorio de términos japoneses que ponen de relieve maneras distintas de nombrar experiencias.</p>
+                </div>
+              </article>
+            </div>
+
+            <div class="tarjeta-sub">
+              <h2 class="sub-titulo" style="margin-top:0;">Autoevaluación (sin puntuación)</h2>
+              ${autoHTML}
+            </div>
+
+            <div class="cita-literal">
+              <p>Empezaste eligiendo una palabra, descubriste distintas formas de reunir y definir palabras, creaste un neologismo y volviste a tu primera elección para contar su historia. Los diccionarios nos permiten explorar las palabras y las lenguas ofrecen muchas maneras de nombrar el mundo.</p>
+            </div>
+
+            <div class="acciones-fila">
+              <button type="button" class="btn-secundario" id="btn-ir-act1">Volver a mi primera palabra</button>
+              <button type="button" class="btn-secundario" id="btn-ir-act8">Volver a mi neologismo</button>
+              <button type="button" class="btn-secundario" id="btn-ir-act9">Volver a mi artículo de divulgación</button>
+              <button type="button" class="btn-primario" id="btn-guardar-todo">Guardar mis producciones</button>
+            </div>
+            <div id="cierre-guardado-msg"></div>
+
+            <h2 class="bloque-titulo">Fuentes y créditos</h2>
+            <ul style="padding-left:20px;color:var(--texto-secundario);font-size:0.93rem;">
+              <li>Real Academia Española y Asociación de Academias de la Lengua Española. <em>Diccionario de la lengua española</em>, 24.ª edición (2026). Consultas: <a href="https://dle.rae.es/diccionario" target="_blank" rel="noopener noreferrer">diccionario</a>, <a href="https://dle.rae.es/melifluo" target="_blank" rel="noopener noreferrer">melifluo</a>, <a href="https://dle.rae.es/af%C3%A9resis" target="_blank" rel="noopener noreferrer">aféresis</a>, <a href="https://dle.rae.es/cancha" target="_blank" rel="noopener noreferrer">cancha</a>, <a href="https://dle.rae.es/s%C3%A1ndwich" target="_blank" rel="noopener noreferrer">sándwich</a>.</li>
+              <li>RAE. Ediciones del diccionario académico: <a href="https://www.rae.es/sites/default/files/Tabla_ediciones_DRAE_0.pdf" target="_blank" rel="noopener noreferrer">Tabla de ediciones DRAE</a>.</li>
+              <li>Bulnes, Ana (19/11/2018). «9 palabras cuyo origen cuenta una historia». <em>Matador Español</em>. <a href="https://matadornetwork.com/es/9-palabras-cuyo-origen-cuenta-una-historia/" target="_blank" rel="noopener noreferrer">Enlace</a>.</li>
+              <li>Bulnes, Ana (23/04/2019). «11 palabras del español provenientes de lenguas indígenas». <em>Matador Español</em>. <a href="https://matadornetwork.com/es/palabras-que-provienen-de-lenguas-indigenas/" target="_blank" rel="noopener noreferrer">Enlace</a>.</li>
+              <li>Instituto Cervantes. <em>El Día E, palabras favoritas de los embajadores</em> (2011): <a href="https://blogs.cervantes.es/londres/2011/05/31/palabras-favoritas-de-los-embajadores-de-el-dia-e-2011/" target="_blank" rel="noopener noreferrer">Enlace</a>.</li>
+              <li>Estandartenews (YouTube). «El Día E - La palabra favorita de Shakira», video de la campaña del Instituto Cervantes (2011), 31 segundos. <a href="https://www.youtube.com/watch?v=i8mJRx_t0Z8" target="_blank" rel="noopener noreferrer">Enlace</a>.</li>
+              <li>Media Vaca (2005). <em>Mis primeras 80.000 palabras</em>. «Dos palabritas», pp. 7-8; «Uso de este diccionario», pp. 9-11; «Pluscuamperfecto», p. 253, ilustración de Laura Varsky. Información adicional: <a href="https://canallector.com/revista/3374-las-80-000-palabras-de-333-ilustradores-internacionales" target="_blank" rel="noopener noreferrer">Canal Lector</a>.</li>
+              <li>Pler, Alex (recop.). <em>Hanakotoba. El lenguaje de las flores. Pequeño diccionario japonés para las cosas sin nombre</em>. Satori. Introducción (p. 11) y «Yokomeshi» (p. 201). Artículo del recopilador: <a href="https://alexpler.com/2019/05/13/yokomeshi-la-dificultad-de-expresarnos-en-otro-idioma/" target="_blank" rel="noopener noreferrer">Enlace</a>.</li>
+              <li>Academia Nacional de Letras (2011). <em>Diccionario del español del Uruguay</em>. Ediciones de la Banda Oriental. Entrada «¡ta!». Acceso oficial: <a href="https://www.gub.uy/ministerio-educacion-cultura/academia-nacional-letras/espanol-del-uruguay/diccionario-del-espanol-del-uruguay" target="_blank" rel="noopener noreferrer">Enlace</a>.</li>
+              <li>Elaboración didáctica: Espacio de Educación y TIC - DGES (EDyTIC - DGES).</li>
+            </ul>
+
+            <div class="pie-cierre-logo">
+              <div class="logo-franjas discreto" aria-label="Espacio de Educación y TIC - DGES">
+                <img src="IMG_8658(3).png" alt="Espacio de Educación y TIC - DGES" />
+              </div>
+              <span class="fuente-nota">EDyTIC - DGES · Recurso Educativo Abierto</span>
+            </div>
+          </section>
+        `;
+      }
+
+      function compendioTodasLasProducciones() {
+        const a1 = estado.act1;
+        const g8 = estado.act8.guiado;
+        const p8 = estado.act8.propio;
+        const f9 = estado.act9.ficha;
+        const art9 = estado.act9.articulo;
+
+        return [
+          "EL MUNDO ESTÁ HECHO DE PALABRAS — MIS PRODUCCIONES DE SESIÓN",
+          "============================================================",
+          "1. MI PALABRA FAVORITA",
+          `Palabra elegida: ${a1.palabra || ""}`,
+          `Definición: ${a1.definicion || ""}`,
+          `Sinónimo: ${a1.sinonimo || ""}`,
+          `Ejemplo de uso: ${a1.ejemplo || ""}`,
+          `Bonus track: ${a1.bonus || ""}`,
+          "------------------------------------------------------------",
+          "8. LABORATORIO DE NEOLOGISMOS",
+          `Desafío guiado (primera / segunda / creada): ${g8.primera} / ${g8.segunda} / ${g8.creada}`,
+          `Neologismo propio: ${p8.lema}`,
+          `Origen / formación: ${p8.origen}`,
+          `Categoría gramatical: ${p8.categoria}`,
+          `Definición: ${p8.definicion}`,
+          `Ejemplo de uso: ${p8.ejemplo}`,
+          `Idea de ilustración: ${p8.ilustracion}`,
+          "------------------------------------------------------------",
+          "9. LA HISTORIA DE UNA PALABRA",
+          `Ficha - Palabra: ${f9.palabra || a1.palabra}`,
+          `Ficha - Etimología: ${f9.etimologia}`,
+          `Ficha - Historia: ${f9.historia}`,
+          `Ficha - Uso actual: ${f9.uso}`,
+          `Ficha - Fuentes: ${f9.fuentes.filter(Boolean).join(" | ")}`,
+          "",
+          `Artículo - Título: ${art9.titulo}`,
+          `Artículo - Texto:
+${art9.texto}`,
+          `Artículo - Fuentes:
+${art9.fuentes}`
+        ].join("
+");
+      }
+
+      // Enlazar eventos específicos de cada pantalla
+      function enlazarEventosPantalla() {
+        const p = estado.pantallaActual;
+
+        if (p === "inicio") {
+          const btnComenzar = document.getElementById("btn-comenzar-recorrido");
+          if (btnComenzar) {
+            btnComenzar.addEventListener("click", () => irA("1"));
+          }
+        }
+
+        if (p === "1") {
+          const campos = [
+            ["act1-palabra", "palabra"],
+            ["act1-definicion", "definicion"],
+            ["act1-sinonimo", "sinonimo"],
+            ["act1-ejemplo", "ejemplo"],
+            ["act1-bonus", "bonus"]
+          ];
+          campos.forEach(([idEl, prop]) => {
+            const el = document.getElementById(idEl);
+            if (el) {
+              el.addEventListener("input", () => {
+                estado.act1[prop] = el.value;
+              });
+            }
+          });
+
+          document.getElementById("btn-act1-revisar").addEventListener("click", () => {
+            const d = estado.act1;
+            const pendientes = [];
+            if (!d.palabra.trim()) pendientes.push("palabra elegida");
+            if (!d.definicion.trim()) pendientes.push("definición");
+            if (!d.sinonimo.trim()) pendientes.push("sinónimo o explicación");
+            if (!d.ejemplo.trim()) pendientes.push("ejemplo de uso");
+            if (!d.bonus.trim()) pendientes.push("bonus track (motivos de tu elección)");
+
+            const res = document.getElementById("act1-resultado");
+            const estadoMsg = pendientes.length
+              ? `<p style="margin:0 0 8px;"><strong>Campos pendientes de completar:</strong> ${pendientes.join(", ")}.</p>`
+              : `<p style="margin:0 0 8px;"><strong>Completaste todos los campos de la ficha y del bonus track.</strong></p>`;
+
+            res.innerHTML = `<div class="retro-box retro-info">
+              ${estadoMsg}
+              <p style="margin:0 0 6px;"><strong>Preguntas para revisar tu ficha:</strong></p>
+              <ul style="margin:0;padding-left:20px;">
+                <li>¿La definición explica el significado?</li>
+                <li>¿El sinónimo se aproxima al sentido?</li>
+                <li>¿El ejemplo muestra el uso?</li>
+                <li>¿Desarrollaste los motivos de tu elección?</li>
+              </ul>
+              <p style="margin:10px 0 0;">Las palabras pueden gustarnos por su significado, su sonido, su historia o los recuerdos que nos despiertan. En la última actividad vas a investigar la historia de tu palabra y escribir un artículo.</p>
+            </div>`;
+          });
+
+          document.getElementById("btn-act1-copiar").addEventListener("click", () => {
+            copiarTexto(textoAct1Completo(), "act1-copia-area", "Tu producción de la actividad 1");
+          });
+
+          document.getElementById("btn-act1-txt").addEventListener("click", () => {
+            descargarTXT("actividad-1-mi-palabra-favorita.txt", textoAct1Completo());
+          });
+
+          document.getElementById("btn-act1-siguiente").addEventListener("click", () => irA("2"));
+        }
+
+        // Listeners genéricos de selección única y solución
+        document.querySelectorAll("[data-comprobar-unica]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-comprobar-unica");
+            const cfg = configuracionUnica[id];
+            if (cfg) {
+              procesarSeleccionUnica(id, cfg.clave, cfg.retroOpciones, cfg.retroAcierto);
+            }
+          });
+        });
+
+        document.querySelectorAll("[data-solucion]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-solucion");
+            const cfg = configuracionUnica[id];
+            if (cfg) {
+              mostrarSolucionUnica(id, cfg.clave, cfg.retroAcierto);
+            }
+          });
+        });
+
+        if (p === "3") {
+          const selects31 = [
+            ["rel-31-1", "r1"],
+            ["rel-31-2", "r2"],
+            ["rel-31-3", "r3"],
+            ["rel-31-4", "r4"],
+            ["rel-31-5", "r5"],
+            ["rel-31-6", "r6"]
+          ];
+          selects31.forEach(([elId, key]) => {
+            const el = document.getElementById(elId);
+            if (el) {
+              el.value = estado.preguntas.p3_1.seleccion[key] || "";
+              el.addEventListener("change", () => {
+                estado.preguntas.p3_1.seleccion[key] = el.value;
+              });
+            }
+          });
+
+          const clave31 = {
+            r1: "lema",
+            r2: "etimologia",
+            r3: "gramatica",
+            r4: "definicion",
+            r5: "ejemplo",
+            r6: "sinonimos"
+          };
+
+          document.getElementById("btn-comp-31").addEventListener("click", () => {
+            const q = estado.preguntas.p3_1;
+            const faltan = selects31.filter(([, k]) => !q.seleccion[k]);
+            const retro = document.getElementById("retro-p3_1");
+            if (faltan.length) {
+              retro.innerHTML = `<div class="retro-box retro-aviso"><strong>Falta completar:</strong> Seleccioná una opción en las ${faltan.length} fila(s) pendientes antes de comprobar.</div>`;
+              return;
+            }
+            q.intentos += 1;
+            const errores = selects31.filter(([, k]) => q.seleccion[k] !== clave31[k]);
+            if (errores.length === 0) {
+              q.resuelta = true;
+              retro.innerHTML = `<div class="retro-box retro-exito"><strong>Muy bien:</strong> Relacionaste correctamente cada componente del artículo lexicográfico con su función.</div>`;
+            } else {
+              q.resuelta = false;
+              let msg = `<p style="margin:0 0 6px;">Hay ${errores.length} relación(es) para revisar:</p><ul style="margin:0;padding-left:20px;">`;
+              if (q.seleccion.r4 === "ejemplo" || q.seleccion.r5 === "definicion") {
+                msg += `<li>Definir es explicar qué significa; ejemplificar es mostrar cómo se utiliza.</li>`;
+              }
+              if (q.seleccion.r2 === "definicion" || q.seleccion.r4 === "etimologia") {
+                msg += `<li>La etimología mira hacia el origen; la definición explica un sentido.</li>`;
+              }
+              msg += `<li>Revisá las filas marcadas y volvé a intentarlo.</li></ul>`;
+              retro.innerHTML = `<div class="retro-box retro-error">${msg}</div>`;
+            }
+            renderizar();
+          });
+
+          const btnSol31 = document.getElementById("btn-sol-31");
+          if (btnSol31) {
+            btnSol31.addEventListener("click", () => {
+              estado.preguntas.p3_1.solucionVista = true;
+              document.getElementById("retro-p3_1").innerHTML = `<div class="retro-box retro-info"><strong>Solución consultada:</strong> <em>diccionario</em> → lema; <em>Del b. lat. dictionarium</em> → etimología; <em>m.</em> → información gramatical (sustantivo masculino); explicación → definición; enunciado en cursiva → ejemplo de uso; <em>glosario, repertorio</em> → sinónimos y palabras afines.</div>`;
+            });
+          }
+
+          const inp33 = document.getElementById("input-33");
+          if (inp33) {
+            inp33.addEventListener("input", () => {
+              estado.preguntas.p3_3.texto = inp33.value;
+            });
+          }
+
+          document.getElementById("btn-comp-33").addEventListener("click", () => {
+            const q = estado.preguntas.p3_3;
+            const norm = normalizarRespuestaBreve(q.texto);
+            const retro = document.getElementById("retro-p3_3");
+            if (!norm) {
+              retro.innerHTML = `<div class="retro-box retro-aviso"><strong>Falta completar:</strong> Escribí una palabra antes de comprobar (pista: empieza con <em>a</em>).</div>`;
+              return;
+            }
+            q.intentos += 1;
+            if (norm === "acepciones" || norm === "acepcion") {
+              q.resuelta = true;
+              retro.innerHTML = `<div class="retro-box retro-exito"><strong>Correcto:</strong> Una acepción es un sentido registrado. En la entrada consultada, <em>1.a</em> y <em>1.b</em> distinguen dos sentidos relacionados.</div>`;
+            } else if (norm === "significados" || norm === "significado") {
+              q.resuelta = false;
+              retro.innerHTML = `<div class="retro-box retro-error">En el vocabulario lexicográfico se emplea un término específico que empieza con <strong>a</strong> (en plural, <em>acepciones</em>). Intentá de nuevo.</div>`;
+            } else {
+              q.resuelta = false;
+              retro.innerHTML = `<div class="retro-box retro-error">Revisá tu respuesta. Pista: la palabra empieza con <strong>a</strong> y nombra cada sentido registrado en el diccionario.</div>`;
+            }
+            renderizar();
+          });
+
+          const btnSol33 = document.getElementById("btn-sol-33");
+          if (btnSol33) {
+            btnSol33.addEventListener("click", () => {
+              estado.preguntas.p3_3.solucionVista = true;
+              document.getElementById("retro-p3_3").innerHTML = `<div class="retro-box retro-info"><strong>Solución consultada:</strong> <em>acepciones</em>. Una acepción es un sentido registrado; en la entrada consultada, <em>1.a</em> y <em>1.b</em> distinguen dos sentidos relacionados.</div>`;
+            });
+          }
+
+          document.querySelectorAll("[data-subir-35]").forEach((b) => {
+            b.addEventListener("click", () => {
+              const i = parseInt(b.getAttribute("data-subir-35"), 10);
+              if (i > 0) {
+                const arr = estado.preguntas.p3_5.orden;
+                [arr[i - 1], arr[i]] = [arr[i], arr[i - 1]];
+                renderizar();
+              }
+            });
+          });
+
+          document.querySelectorAll("[data-bajar-35]").forEach((b) => {
+            b.addEventListener("click", () => {
+              const i = parseInt(b.getAttribute("data-bajar-35"), 10);
+              const arr = estado.preguntas.p3_5.orden;
+              if (i < arr.length - 1) {
+                [arr[i], arr[i + 1]] = [arr[i + 1], arr[i]];
+                renderizar();
+              }
+            });
+          });
+
+          const ordenEsperado35 = ["lema", "etimologia", "categoria", "definicion", "ejemplo"];
+          document.getElementById("btn-comp-35").addEventListener("click", () => {
+            const q = estado.preguntas.p3_5;
+            q.intentos += 1;
+            const retro = document.getElementById("retro-p3_5");
+            const ok = q.orden.every((val, idx) => val === ordenEsperado35[idx]);
+            if (ok) {
+              q.resuelta = true;
+              retro.innerHTML = `<div class="retro-box retro-exito"><strong>Orden acertado:</strong> El lema identifica qué palabra se consulta; después puede aparecer su origen; la marca gramatical precede su definición; el ejemplo permite ver el uso. Tené en cuenta que otros diccionarios pueden organizar estas informaciones de otra manera u omitir algunas.</div>`;
+            } else {
+              q.resuelta = false;
+              retro.innerHTML = `<div class="retro-box retro-error"><strong>A revisar el orden:</strong> Pensá qué encabeza la entrada, dónde suele ubicarse el origen, qué precede a la definición y dónde aparece el ejemplo. Otros diccionarios pueden organizar estas informaciones de otra manera u omitir algunas.</div>`;
+            }
+            renderizar();
+          });
+
+          const btnSol35 = document.getElementById("btn-sol-35");
+          if (btnSol35) {
+            btnSol35.addEventListener("click", () => {
+              estado.preguntas.p3_5.solucionVista = true;
+              document.getElementById("retro-p3_5").innerHTML = `<div class="retro-box retro-info"><strong>Solución consultada:</strong> 1. Lema → 2. Etimología → 3. Categoría gramatical → 4. Definición → 5. Ejemplo de uso. (Otros diccionarios pueden organizar estas informaciones de otra manera u omitir algunas.)</div>`;
+            });
+          }
+        }
+
+        if (p === "4") {
+          document.querySelectorAll('input[name="p4_2"]').forEach((chk) => {
+            chk.addEventListener("change", () => {
+              const marcadas = Array.from(document.querySelectorAll('input[name="p4_2"]:checked')).map((c) => c.value);
+              estado.preguntas.p4_2.seleccion = marcadas;
+            });
+          });
+
+          document.getElementById("btn-comp-42").addEventListener("click", () => {
+            const q = estado.preguntas.p4_2;
+            const retro = document.getElementById("retro-p4_2");
+            if (q.seleccion.length === 0) {
+              retro.innerHTML = `<div class="retro-box retro-aviso"><strong>Falta marcar:</strong> Elegí tres afirmaciones antes de pulsar «Comprobar».</div>`;
+              return;
+            }
+            q.intentos += 1;
+            const exacto =
+              q.seleccion.length === 3 &&
+              q.seleccion.includes("A") &&
+              q.seleccion.includes("C") &&
+              q.seleccion.includes("E");
+
+            if (exacto) {
+              q.resuelta = true;
+              retro.innerHTML = `<div class="retro-box retro-exito"><strong>Correcto:</strong> Las decisiones respaldadas por el prólogo son A (se consultaron diccionarios para las definiciones), C (se propusieron ilustraciones con dos tintas) y E (se conservaron las voces en sus lenguas de origen, con transcripciones cuando correspondía).</div>`;
+            } else {
+              q.resuelta = false;
+              let pistas = [];
+              if (q.seleccion.includes("B")) pistas.push("revisá B: el prólogo indica que se redujo buena parte de la información gramatical");
+              if (q.seleccion.includes("D")) pistas.push("revisá D: el libro reúne palabras de distintas lenguas, no solo castellano");
+              if (q.seleccion.length !== 3) pistas.push(`marcaste ${q.seleccion.length} opción(es) y se piden tres`);
+              if (!pistas.length) pistas.push("revisá los criterios señalados en «Dos palabritas» y «Uso de este diccionario»");
+              retro.innerHTML = `<div class="retro-box retro-error"><strong>A revisar:</strong> ${pistas.join("; ")}.</div>`;
+            }
+            renderizar();
+          });
+
+          const btnSol42 = document.getElementById("btn-sol-42");
+          if (btnSol42) {
+            btnSol42.addEventListener("click", () => {
+              estado.preguntas.p4_2.solucionVista = true;
+              document.getElementById("retro-p4_2").innerHTML = `<div class="retro-box retro-info"><strong>Solución consultada:</strong> Las tres afirmaciones respaldadas son <strong>A</strong>, <strong>C</strong> y <strong>E</strong>.</div>`;
+            });
+          }
+
+          const clave43 = {
+            c1: "Ambos",
+            c2: "Mis primeras 80.000 palabras",
+            c3: "DLE",
+            c4: "Ambos",
+            c5: "Mis primeras 80.000 palabras"
+          };
+
+          document.querySelectorAll(".sel-43").forEach((sel) => {
+            sel.addEventListener("change", () => {
+              const idFila = sel.getAttribute("data-fila43");
+              estado.preguntas.p4_3.seleccion[idFila] = sel.value;
+            });
+          });
+
+          document.getElementById("btn-comp-43").addEventListener("click", () => {
+            const q = estado.preguntas.p4_3;
+            const retro = document.getElementById("retro-p4_3");
+            const faltan = Object.keys(clave43).filter((k) => !q.seleccion[k]);
+            if (faltan.length) {
+              retro.innerHTML = `<div class="retro-box retro-aviso"><strong>Falta completar:</strong> Seleccioná una opción en las ${faltan.length} fila(s) pendientes.</div>`;
+              return;
+            }
+            q.intentos += 1;
+            const mal = Object.keys(clave43).filter((k) => q.seleccion[k] !== clave43[k]);
+            if (mal.length === 0) {
+              q.resuelta = true;
+              retro.innerHTML = `<div class="retro-box retro-exito"><strong>Muy bien:</strong> Distinguiste qué rasgos comparten ambos diccionarios y cuáles corresponden a cada obra en particular (recordando que en el ilustrado hay excepciones a las reglas generales).</div>`;
+            } else {
+              q.resuelta = false;
+              retro.innerHTML = `<div class="retro-box retro-error"><strong>A revisar:</strong> Hay ${mal.length} fila(s) por ajustar. Compará el criterio de orden y selección de palabras de cada obra y tené en cuenta las excepciones señaladas por los editores.</div>`;
+            }
+            renderizar();
+          });
+
+          const btnSol43 = document.getElementById("btn-sol-43");
+          if (btnSol43) {
+            btnSol43.addEventListener("click", () => {
+              estado.preguntas.p4_3.solucionVista = true;
+              document.getElementById("retro-p4_3").innerHTML = `<div class="retro-box retro-info"><strong>Solución consultada:</strong> Orden alfabético → Ambos; elección personal de artistas → Mis primeras 80.000 palabras; abreviatura de género y categoría → DLE; definiciones → Ambos; ilustraciones de dos tintas → Mis primeras 80.000 palabras.</div>`;
+            });
+          }
+
+          const inp44 = document.getElementById("input-44");
+          if (inp44) {
+            inp44.addEventListener("input", () => {
+              estado.preguntas.p4_4.texto = inp44.value;
+            });
+          }
+
+          document.getElementById("btn-comp-44").addEventListener("click", () => {
+            const val = estado.preguntas.p4_4.texto.trim();
+            const retro = document.getElementById("retro-p4_4");
+            if (!val) {
+              retro.innerHTML = `<div class="retro-box retro-aviso"><strong>Falta completar:</strong> Escribí tu respuesta antes de revisarla.</div>`;
+              return;
+            }
+            estado.preguntas.p4_4.revisada = true;
+            retro.innerHTML = `<div class="retro-box retro-info"><strong>Pregunta de revisión:</strong> ¿Relacionaste un posible rasgo de la imagen con algún aspecto del significado? Podés comprobarlo en la siguiente actividad.</div>`;
+          });
+        }
+
+        if (p === "5") {
+          const inp52 = document.getElementById("input-52");
+          if (inp52) {
+            inp52.addEventListener("input", () => {
+              estado.preguntas.p5_2.texto = inp52.value;
+            });
+          }
+
+          document.getElementById("btn-comp-52").addEventListener("click", () => {
+            const val = estado.preguntas.p5_2.texto.trim();
+            const retro = document.getElementById("retro-p5_2");
+            if (!val) {
+              retro.innerHTML = `<div class="retro-box retro-aviso"><strong>Falta completar:</strong> Escribí tu interpretación antes de comprobar.</div>`;
+              return;
+            }
+            estado.preguntas.p5_2.ayudaMostrada = true;
+            retro.innerHTML = `<div class="retro-box retro-info"><strong>Ayuda orientativa:</strong> Una interpretación posible es que el huevo y la gallina nos llevan a pensar qué ocurrió primero. El pluscuamperfecto también expresa una relación de anterioridad: un hecho anterior a otro momento del pasado.</div>`;
+          });
+
+          if (estado.preguntas.p5_2.ayudaMostrada && estado.preguntas.p5_2.texto.trim()) {
+            document.getElementById("retro-p5_2").innerHTML = `<div class="retro-box retro-info"><strong>Ayuda orientativa:</strong> Una interpretación posible es que el huevo y la gallina nos llevan a pensar qué ocurrió primero. El pluscuamperfecto también expresa una relación de anterioridad: un hecho anterior a otro momento del pasado.</div>`;
+          }
+
+          const pintarPartes53 = () => {
+            const cont = document.getElementById("esquema-53");
+            if (!cont) return;
+            cont.innerHTML = `<div class="esquema-pluscuam">
+              <div class="parte-verbo">
+                <strong>había</strong>
+                <small>verbo haber en pretérito imperfecto de indicativo</small>
+              </div>
+              <span class="signo-mas">+</span>
+              <div class="parte-verbo">
+                <strong>buscado</strong>
+                <small>participio de buscar</small>
+              </div>
+              <span class="signo-mas">=</span>
+              <div class="parte-verbo">
+                <strong>había buscado</strong>
+                <small>pretérito pluscuamperfecto de indicativo</small>
+              </div>
+              <p class="fuente-nota" style="width:100%;margin:6px 0 0;">Se forma con el auxiliar <em>haber</em> en pretérito imperfecto de indicativo y el participio del verbo principal.</p>
+            </div>`;
+          };
+
+          if (estado.preguntas.p5_3.partesMostradas) {
+            pintarPartes53();
+          }
+
+          document.getElementById("btn-partes-53").addEventListener("click", () => {
+            estado.preguntas.p5_3.partesMostradas = true;
+            pintarPartes53();
+          });
+        }
+
+        if (p === "6") {
+          const s61_1 = document.getElementById("rel-61-1");
+          const s61_2 = document.getElementById("rel-61-2");
+          const s61_3 = document.getElementById("rel-61-3");
+
+          if (s61_1) {
+            s61_1.value = estado.preguntas.p6_1.seleccion.u1 || "";
+            s61_1.addEventListener("change", () => { estado.preguntas.p6_1.seleccion.u1 = s61_1.value; });
+          }
+          if (s61_2) {
+            s61_2.value = estado.preguntas.p6_1.seleccion.u2 || "";
+            s61_2.addEventListener("change", () => { estado.preguntas.p6_1.seleccion.u2 = s61_2.value; });
+          }
+          if (s61_3) {
+            s61_3.value = estado.preguntas.p6_1.seleccion.u3 || "";
+            s61_3.addEventListener("change", () => { estado.preguntas.p6_1.seleccion.u3 = s61_3.value; });
+          }
+
+          const clave61 = { u1: "valoracion", u2: "cierre", u3: "conformidad" };
+
+          document.getElementById("btn-comp-61").addEventListener("click", () => {
+            const q = estado.preguntas.p6_1;
+            const retro = document.getElementById("retro-p6_1");
+            if (!q.seleccion.u1 || !q.seleccion.u2 || !q.seleccion.u3) {
+              retro.innerHTML = `<div class="retro-box retro-aviso"><strong>Falta completar:</strong> Relacioná los tres elementos antes de comprobar.</div>`;
+              return;
+            }
+            q.intentos += 1;
+            if (q.seleccion.u1 === clave61.u1 && q.seleccion.u2 === clave61.u2 && q.seleccion.u3 === clave61.u3) {
+              q.resuelta = true;
+              retro.innerHTML = `<div class="retro-box retro-exito"><strong>Correcto:</strong> En el primer caso el DEU remite a una interjección de valoración positiva; en el segundo, el hablante señala que comprendió o resolvió una cuestión; en el tercero, busca que el interlocutor manifieste acuerdo.</div>`;
+            } else {
+              q.resuelta = false;
+              retro.innerHTML = `<div class="retro-box retro-error"><strong>A revisar:</strong> Distinguí la equivalencia de la primera acepción («¡bárbaro!») de los ejemplos de uso de la segunda («¡Ta!, ya me di cuenta») y la tercera («Estamos de acuerdo, ¿ta?»).</div>`;
+            }
+            renderizar();
+          });
+
+          const btnSol61 = document.getElementById("btn-sol-61");
+          if (btnSol61) {
+            btnSol61.addEventListener("click", () => {
+              estado.preguntas.p6_1.solucionVista = true;
+              document.getElementById("retro-p6_1").innerHTML = `<div class="retro-box retro-info"><strong>Solución consultada:</strong> «¡bárbaro!» → Valoración positiva; «¡Ta!, ya me di cuenta» → Resolución o cierre; «Estamos de acuerdo, ¿ta?» → Búsqueda de conformidad.</div>`;
+            });
+          }
+
+          document.querySelectorAll('input[name="p6_3a"]').forEach((r) => {
+            r.addEventListener("change", () => {
+              estado.preguntas.p6_3a.seleccion = r.value;
+            });
+          });
+
+          const pintarTransformacion63 = () => {
+            const retro = document.getElementById("retro-p6_3a");
+            if (!retro) return;
+            retro.innerHTML = `<div class="retro-box retro-exito aféresis-tachado">
+              <p style="margin:0 0 6px;"><strong>Correcto:</strong> Queda <em>ta</em> al desaparecer <em>es</em>.</p>
+              <p style="margin:0 0 6px;">Transformación: <del>es</del>tá → <strong>ta</strong> (<em>ta</em> se escribe sin tilde por ser monosílaba).</p>
+              <p style="margin:0;">Se denomina <strong>aféresis</strong> a la pérdida de uno o más sonidos iniciales de una palabra (distinta del cruce léxico, que combina partes de palabras).</p>
+            </div>`;
+          };
+
+          if (estado.preguntas.p6_3a.transformacionMostrada) {
+            pintarTransformacion63();
+          }
+
+          document.getElementById("btn-comp-63a").addEventListener("click", () => {
+            const q = estado.preguntas.p6_3a;
+            const retro = document.getElementById("retro-p6_3a");
+            if (!q.seleccion) {
+              retro.innerHTML = `<div class="retro-box retro-aviso"><strong>Falta responder:</strong> Seleccioná una opción antes de comprobar.</div>`;
+              return;
+            }
+            q.intentos += 1;
+            if (q.seleccion === "A") {
+              q.resuelta = true;
+              q.transformacionMostrada = true;
+              renderizar();
+            } else {
+              q.resuelta = false;
+              retro.innerHTML = `<div class="retro-box retro-error"><strong>A revisar:</strong> Compará <em>está</em> con <em>ta</em> y observá qué segmentos se conservan y cuál desaparece al comienzo.</div>`;
+              renderizar();
+            }
+          });
+
+          const btnSol63a = document.getElementById("btn-sol-63a");
+          if (btnSol63a) {
+            btnSol63a.addEventListener("click", () => {
+              estado.preguntas.p6_3a.solucionVista = true;
+              estado.preguntas.p6_3a.transformacionMostrada = true;
+              pintarTransformacion63();
+            });
+          }
+
+          const inp63b = document.getElementById("input-63b");
+          if (inp63b) {
+            inp63b.addEventListener("input", () => {
+              estado.preguntas.p6_3b.texto = inp63b.value;
+            });
+          }
+
+          document.getElementById("btn-comp-63b").addEventListener("click", () => {
+            const q = estado.preguntas.p6_3b;
+            const norm = normalizarRespuestaBreve(q.texto);
+            const retro = document.getElementById("retro-p6_3b");
+            if (!norm) {
+              retro.innerHTML = `<div class="retro-box retro-aviso"><strong>Falta completar:</strong> Escribí el término que nombra la pérdida de sonidos iniciales.</div>`;
+              return;
+            }
+            q.intentos += 1;
+            if (norm === "aféresis") {
+              q.resuelta = true;
+              retro.innerHTML = `<div class="retro-box retro-exito"><strong>Correcto:</strong> Se llama <strong>aféresis</strong>.</div>`;
+            } else if (norm === "aferesis") {
+              q.resuelta = true;
+              retro.innerHTML = `<div class="retro-box retro-exito"><strong>Correcto (con corrección de tilde):</strong> Se escribe <strong>aféresis</strong>, con tilde en la primera <em>e</em> por ser palabra esdrújula.</div>`;
+            } else {
+              q.resuelta = false;
+              retro.innerHTML = `<div class="retro-box retro-error"><strong>A revisar:</strong> Revisá el nombre del fenómeno en la entrada del DLE enlazada arriba.</div>`;
+            }
+            renderizar();
+          });
+
+          const btnSol63b = document.getElementById("btn-sol-63b");
+          if (btnSol63b) {
+            btnSol63b.addEventListener("click", () => {
+              estado.preguntas.p6_3b.solucionVista = true;
+              document.getElementById("retro-p6_3b").innerHTML = `<div class="retro-box retro-info"><strong>Solución consultada:</strong> <em>aféresis</em>.</div>`;
+            });
+          }
+
+          const inp65 = document.getElementById("input-65");
+          if (inp65) {
+            inp65.addEventListener("input", () => {
+              estado.preguntas.p6_5.texto = inp65.value;
+            });
+          }
+
+          document.getElementById("btn-comp-65").addEventListener("click", () => {
+            const val = estado.preguntas.p6_5.texto.trim();
+            const retro = document.getElementById("retro-p6_5");
+            if (!val) {
+              retro.innerHTML = `<div class="retro-box retro-aviso"><strong>Falta completar:</strong> Anotá cuál de los ejemplos busca confirmación tras leerlos en voz alta.</div>`;
+              return;
+            }
+            estado.preguntas.p6_5.revisada = true;
+            retro.innerHTML = `<div class="retro-box retro-info"><strong>Retroalimentación:</strong> En <em>«Estamos de acuerdo, ¿ta?»</em>, la entonación interrogativa y la posición final de <em>ta</em> ayudan a reconocer esa búsqueda de conformidad. Contrastá su lectura con la de <em>«¡Ta!, ya me di cuenta»</em>.</div>`;
+          });
+        }
+
+        if (p === "8") {
+          const g = estado.act8.guiado;
+          [["g81-primera", "primera"], ["g81-segunda", "segunda"], ["g81-creada", "creada"]].forEach(([idEl, key]) => {
+            const el = document.getElementById(idEl);
+            if (el) {
+              el.addEventListener("input", () => { g[key] = el.value; });
+            }
+          });
+
+          document.getElementById("btn-pista-81").addEventListener("click", () => {
+            g.pistaVisible = true;
+            document.getElementById("retro-81").innerHTML = `<div class="retro-box retro-info"><strong>Pista:</strong> Una palabra puede nombrar el momento esperado y la otra, lo que sentís.</div>`;
+          });
+
+          document.getElementById("btn-comp-81").addEventListener("click", () => {
+            const retro = document.getElementById("retro-81");
+            if (!g.primera.trim() || !g.segunda.trim() || !g.creada.trim()) {
+              retro.innerHTML = `<div class="retro-box retro-aviso"><strong>Campos incompletos:</strong> Completá la primera palabra, la segunda palabra y la palabra creada (o usá «Pista» si necesitás orientación).</div>`;
+              return;
+            }
+            g.intentado = true;
+            retro.innerHTML = `<div class="retro-box retro-info"><strong>Retroalimentación:</strong> Una posibilidad es <em>recreganas</em>: combinamos <em>recre-</em> (de <em>recreo</em>) con <em>ganas</em>. Es un cruce léxico: una palabra nueva creada al unir dos palabras o partes de ellas. Tu propuesta puede ser diferente: fijate si se relaciona con la definición y si conserva algo reconocible de las palabras que elegiste.</div>`;
+            renderizar();
+          });
+
+          const btnSol81 = document.getElementById("btn-sol-81");
+          if (btnSol81) {
+            btnSol81.addEventListener("click", () => {
+              g.solucionVisible = true;
+              document.getElementById("retro-81").innerHTML = `<div class="retro-box retro-info"><strong>Posible solución:</strong> <em>recreganas</em> (combinación de <em>recreo</em> + <em>ganas</em>).</div>`;
+            });
+          }
+
+          const pintarPartes82 = () => {
+            document.getElementById("partes-82").innerHTML = `<div class="retro-box retro-info">
+              <ul style="margin:0;padding-left:20px;">
+                <li><strong>Origen o formación:</strong> (De <em>recreo</em> y <em>ganas</em>).</li>
+                <li><strong>Categoría gramatical (sustantivo femenino plural):</strong> f. pl.</li>
+                <li><strong>Definición:</strong> Ganas enormes de que empiece el recreo cuando faltan pocos minutos para que termine la clase.</li>
+                <li><strong>Ejemplo de uso:</strong> <em>Con tantas recreganas, nadie dejaba de mirar el reloj.</em></li>
+              </ul>
+            </div>`;
+          };
+
+          if (estado.act8.modeloPartesVisible) {
+            pintarPartes82();
+          }
+
+          document.getElementById("btn-partes-82").addEventListener("click", () => {
+            estado.act8.modeloPartesVisible = true;
+            pintarPartes82();
+          });
+
+          const prop = estado.act8.propio;
+          const campos83 = [
+            ["p83-lema", "lema"],
+            ["p83-origen", "origen"],
+            ["p83-categoria", "categoria"],
+            ["p83-definicion", "definicion"],
+            ["p83-ejemplo", "ejemplo"],
+            ["p83-ilustracion", "ilustracion"]
+          ];
+
+          actualizarPrevisualizacion83();
+
+          campos83.forEach(([idEl, key]) => {
+            const el = document.getElementById(idEl);
+            if (el) {
+              el.addEventListener("input", () => {
+                prop[key] = el.value;
+                actualizarPrevisualizacion83();
+              });
+              el.addEventListener("change", () => {
+                prop[key] = el.value;
+                actualizarPrevisualizacion83();
+              });
+            }
+          });
+
+          document.getElementById("btn-revisar-83").addEventListener("click", () => {
+            prop.revisionVisible = true;
+            document.getElementById("revision-83").innerHTML = `<div class="retro-box retro-info">
+              <strong>Lista de cotejo para tu entrada:</strong>
+              <ul class="lista-cotejo">
+                <li>¿El término se puede reconocer y pronunciar?</li>
+                <li>¿La formación guarda relación con lo que quiero nombrar?</li>
+                <li>¿Indiqué la categoría gramatical?</li>
+                <li>¿La definición explica el significado de manera clara sin usar el término como única explicación?</li>
+                <li>¿El ejemplo permite comprender el uso del neologismo?</li>
+                <li>¿Revisé la ortografía y la puntuación?</li>
+              </ul>
+            </div>`;
+          });
+
+          document.getElementById("btn-copiar-83").addEventListener("click", () => {
+            copiarTexto(textoArticulo83(), "copia-83-area", "Artículo del neologismo");
+          });
+
+          document.getElementById("btn-txt-83").addEventListener("click", () => {
+            const slug = (prop.lema || "neologismo").trim().toLowerCase().replace(/[^a-z0-9áéíóúüñ]+/gi, "-");
+            descargarTXT(`neologismo-${slug || "propio"}.txt`, textoArticulo83());
+          });
+        }
+
+        if (p === "9") {
+          const f = estado.act9.ficha;
+          const art = estado.act9.articulo;
+
+          const fPal = document.getElementById("f9-palabra");
+          const fEti = document.getElementById("f9-etimologia");
+          const fHis = document.getElementById("f9-historia");
+          const fUso = document.getElementById("f9-uso");
+
+          if (fPal) fPal.addEventListener("input", () => { f.palabra = fPal.value; });
+          if (fEti) fEti.addEventListener("input", () => { f.etimologia = fEti.value; });
+          if (fHis) fHis.addEventListener("input", () => { f.historia = fHis.value; });
+          if (fUso) fUso.addEventListener("input", () => { f.uso = fUso.value; });
+
+          document.querySelectorAll(".f9-fuente-input").forEach((inp) => {
+            inp.addEventListener("input", () => {
+              const i = parseInt(inp.getAttribute("data-idx"), 10);
+              f.fuentes[i] = inp.value;
+            });
+          });
+
+          document.getElementById("btn-agregar-fuente-93").addEventListener("click", () => {
+            f.fuentes.push("");
+            renderizar();
+          });
+
+          document.getElementById("btn-revisar-93").addEventListener("click", () => {
+            f.revisionMostrada = true;
+            document.getElementById("revision-93").innerHTML = `<div class="retro-box retro-info">
+              <strong>Revisión de la investigación:</strong>
+              <ul style="margin:6px 0 0;padding-left:20px;">
+                <li>¿La fuente distingue una etimología segura de una hipótesis mediante «quizá», «de origen incierto» u otra expresión? Si es así, mantené esa incertidumbre en el texto.</li>
+                <li>¿Encontraste realmente un cambio de significado? Si no, no lo atribuyas.</li>
+              </ul>
+            </div>`;
+          });
+
+          document.getElementById("btn-ayuda-94").addEventListener("click", () => {
+            art.ayudaVisible = !art.ayudaVisible;
+            const panel = document.getElementById("ayuda-94-panel");
+            panel.innerHTML = art.ayudaVisible
+              ? `<div class="retro-box retro-info">
+                  <strong>Posible organización (orientativa, no subtítulos obligatorios):</strong>
+                  <ul style="margin:6px 0 0;padding-left:20px;">
+                    <li><strong>Título:</strong> relacionado con el término y una particularidad de su historia.</li>
+                    <li><strong>Párrafo 1:</strong> presentar los diccionarios, su diversidad, función o historia, y conectar con la palabra elegida.</li>
+                    <li><strong>Párrafo 2:</strong> explicar la etimología redactada y desarrollar el origen o algún aspecto de su historia sustentado en las fuentes.</li>
+                    <li><strong>Párrafo 3:</strong> presentar el significado actual, sus usos o una particularidad relevante y cerrar con una observación.</li>
+                    <li><strong>Fuentes consultadas al final</strong> (fuera del conteo orientativo).</li>
+                  </ul>
+                </div>`
+              : "";
+          });
+
+          document.getElementById("btn-apoyo-intro-94").addEventListener("click", () => {
+            art.apoyoIntroVisible = !art.apoyoIntroVisible;
+            const panel = document.getElementById("apoyo-intro-94-panel");
+            panel.innerHTML = art.apoyoIntroVisible
+              ? `<div class="retro-box retro-info">
+                  <strong>Apoyo para la introducción:</strong> La RAE publicó su primer diccionario, conocido como <em>Diccionario de autoridades</em>, en seis volúmenes entre 1726 y 1739; no fue el primer diccionario del español ni el origen de todos los diccionarios (fuente: tabla de ediciones académicas de la RAE). También podés escribir la introducción sin recurrir a fechas, a partir de lo aprendido sobre el DLE, el DEU, el diccionario ilustrado y <em>Hanakotoba</em>.
+                </div>`
+              : "";
+          });
+
+          const artTit = document.getElementById("art9-titulo");
+          const artTxt = document.getElementById("art9-texto");
+          const artFue = document.getElementById("art9-fuentes");
+
+          actualizarContador94();
+
+          if (artTit) artTit.addEventListener("input", () => { art.titulo = artTit.value; });
+          if (artTxt) {
+            artTxt.addEventListener("input", () => {
+              art.texto = artTxt.value;
+              actualizarContador94();
+            });
+          }
+          if (artFue) artFue.addEventListener("input", () => { art.fuentes = artFue.value; });
+
+          document.getElementById("btn-revisar-94").addEventListener("click", () => {
+            const palabras = contarPalabras(art.texto);
+            const parrafos = art.texto.split(/
+\s*
+/).map((s) => s.trim()).filter(Boolean);
+            const chequesMecanicos = [
+              `Título presente: ${art.titulo.trim() ? "sí" : "pendiente"}`,
+              `Cuerpo del artículo redactado: ${art.texto.trim() ? "sí" : "pendiente"}`,
+              `Fuentes indicadas: ${art.fuentes.trim() ? "sí" : "pendiente"}`,
+              `Párrafos separados: ${parrafos.length}`,
+              `Extensión orientativa del cuerpo: ${palabras} palabras (referencia: 120 a 180 palabras)`
+            ];
+
+            document.getElementById("revision-94").innerHTML = `<div class="retro-box retro-info">
+              <p style="margin:0 0 6px;"><strong>Comprobación de estructura y extensión:</strong> ${chequesMecanicos.join(" · ")}.</p>
+              <p style="margin:0 0 6px;"><strong>Lista de cotejo del contenido:</strong></p>
+              <ul class="lista-cotejo">
+                <li>¿El título anticipa el tema del artículo?</li>
+                <li>¿La introducción presenta los diccionarios y conecta con la palabra investigada?</li>
+                <li>¿Expliqué el origen de la palabra mediante enunciados propios, sin limitarme a copiar abreviaturas?</li>
+                <li>¿Desarrollé alguna información documentada de su historia, significado o transformación?</li>
+                <li>¿Expliqué sus usos actuales o alguna particularidad de esos usos?</li>
+                <li>¿Distinguí los datos comprobados de las hipótesis o leyendas cuando correspondía?</li>
+                <li>¿Organicé la información en párrafos relacionados, sin convertir el artículo en una lista ni en una justificación personal?</li>
+                <li>¿Revisé la ortografía, las tildes y la puntuación e indiqué las fuentes?</li>
+              </ul>
+              <p style="margin:10px 0 0;">Un artículo de divulgación selecciona y desarrolla información de fuentes fiables para que otras personas puedan comprenderla. Revisá tus datos, tu redacción y la relación entre los párrafos. La valoración de la calidad del artículo corresponde a la lectura docente, la revisión entre pares y la propia revisión.</p>
+            </div>`;
+          });
+
+          document.getElementById("btn-volver-notas-94").addEventListener("click", () => {
+            document.getElementById("seccion-ficha-93").scrollIntoView({ behavior: "smooth" });
+          });
+
+          document.getElementById("btn-continuar-94").addEventListener("click", () => {
+            const area = document.getElementById("art9-texto");
+            if (area) area.focus();
+          });
+
+          document.getElementById("btn-copiar-94").addEventListener("click", () => {
+            copiarTexto(textoArticulo94Completo(), "copia-94-area", "Artículo de divulgación lingüística completo");
+          });
+
+          document.getElementById("btn-txt-94").addEventListener("click", () => {
+            descargarTXT("articulo-divulgacion-linguistica.txt", textoArticulo94Completo());
+          });
+        }
+
+        if (p === "cierre") {
+          document.querySelectorAll('.autoeval-opciones input[type="radio"]').forEach((r) => {
+            r.addEventListener("change", () => {
+              const cid = r.name.replace("auto-", "");
+              estado.cierre.autoeval[cid] = r.value;
+            });
+          });
+
+          document.getElementById("btn-ir-act1").addEventListener("click", () => irA("1"));
+          document.getElementById("btn-ir-act8").addEventListener("click", () => irA("8"));
+          document.getElementById("btn-ir-act9").addEventListener("click", () => irA("9"));
+
+          document.getElementById("btn-guardar-todo").addEventListener("click", () => {
+            const todo = compendioTodasLasProducciones();
+            descargarTXT("mis-producciones-rea-edytic.txt", todo);
+            document.getElementById("cierre-guardado-msg").innerHTML = `<div class="retro-box retro-exito"><strong>Producciones exportadas:</strong> Se generó el archivo TXT con tus producciones de esta sesión. Recordá verificar que quedó descargado en tu equipo antes de cerrar la página.</div>`;
+          });
+        }
+      }
+
+      const configuracionUnica = {
+        p2_1: {
+          clave: "B",
+          retroOpciones: {
+            A: "No menciona una canción en particular; escuchá qué asociaciones hace.",
+            C: "No justifica su elección por escucharla en otras lenguas.",
+            D: "Menciona la miel, pero no una comida típica."
+          },
+          retroAcierto: "Exacto: la elige por esas asociaciones sonoras y de significado."
+        },
+        p2_2: {
+          clave: "D",
+          retroOpciones: {
+            A: "El adjetivo no alude al volumen, la pronunciación ni la velocidad; consultá los sentidos del término.",
+            B: "El adjetivo no alude al volumen, la pronunciación ni la velocidad; consultá los sentidos del término.",
+            C: "El adjetivo no alude al volumen, la pronunciación ni la velocidad; consultá los sentidos del término."
+          },
+          retroAcierto: "La palabra caracteriza la manera de hablar. El adjetivo «irritante» señala una valoración negativa: la dulzura del trato o del habla también puede percibirse como excesiva o fingida."
+        },
+        p2_3: {
+          clave: "A",
+          retroOpciones: {
+            B: "Una asociación personal no es necesariamente una explicación etimológica. Para conocer el origen de una palabra se consultan fuentes especializadas.",
+            C: "Una asociación personal no es necesariamente una explicación etimológica. Para conocer el origen de una palabra se consultan fuentes especializadas."
+          },
+          retroAcierto: "Una asociación personal no es necesariamente una explicación etimológica. Para conocer el origen de una palabra se consultan fuentes especializadas."
+        },
+        p3_2: {
+          clave: "C",
+          retroOpciones: {
+            A: "m. es información gramatical, no una marca de significado ni de época.",
+            B: "m. es información gramatical, no una marca de significado ni de época.",
+            D: "La marca de sustantivo femenino es f."
+          },
+          retroAcierto: "Correcto, diccionario es un sustantivo masculino (el diccionario)."
+        },
+        p3_4: {
+          clave: "B",
+          retroOpciones: {
+            A: "El origen aparece debajo del lema.",
+            C: "Los sentidos se presentan mediante las etiquetas y sus definiciones.",
+            D: "La categoría se expresa con m."
+          },
+          retroAcierto: "Es un ejemplo de uso, no otra definición."
+        },
+        p3_6: {
+          clave: "B",
+          retroOpciones: {
+            A: "La definición y un ejemplo de uso ya figuraban en la ficha inicial.",
+            C: "La definición y un sinónimo ya figuraban en la ficha inicial.",
+            D: "Un sinónimo y un ejemplo de uso ya figuraban en la ficha inicial."
+          },
+          retroAcierto: "La definición, el sinónimo y el ejemplo de uso ya figuraban en la ficha inicial; en muchos artículos lexicográficos también encontramos información gramatical y etimológica. Más adelante investigarás esos datos y los transformarás en un texto de divulgación."
+        },
+        p4_1: {
+          clave: "C",
+          retroOpciones: {
+            A: "El criterio no fue la frecuencia, antigüedad ni dificultad; el proyecto parte de elecciones personales.",
+            B: "El criterio no fue la frecuencia, antigüedad ni dificultad; el proyecto parte de elecciones personales.",
+            D: "El criterio no fue la frecuencia, antigüedad ni dificultad; el proyecto parte de elecciones personales."
+          },
+          retroAcierto: "Correcto, son las preferencias de quienes participaron."
+        },
+        p5_1: {
+          clave: "B",
+          retroOpciones: {
+            A: "Fijate en la expresión «ya hecha», que señala anterioridad y no simultaneidad.",
+            C: "El punto de referencia de este tiempo verbal se sitúa en el pasado, no en el futuro ni en el presente.",
+            D: "El punto de referencia de este tiempo verbal se sitúa en el pasado, no en el futuro ni en el presente."
+          },
+          retroAcierto: "El pluscuamperfecto sitúa un hecho antes de otro momento del pasado."
+        },
+        p5_4: {
+          clave: "C",
+          retroOpciones: {
+            A: "Es pretérito imperfecto.",
+            B: "Es pretérito perfecto compuesto.",
+            D: "Es pretérito perfecto simple."
+          },
+          retroAcierto: "Combina el imperfecto de haber con el participio de buscar; es el pluscuamperfecto."
+        },
+        p6_2: {
+          clave: "D",
+          retroOpciones: {
+            A: "Compará las formas verbales y revisá qué indica la entrada del DEU.",
+            B: "Compará las formas verbales y revisá qué indica la entrada del DEU.",
+            C: "Compará las formas verbales y revisá qué indica la entrada del DEU."
+          },
+          retroAcierto: "El propio artículo informa que se formó por aféresis de <em>está</em>."
+        },
+        p6_4: {
+          clave: "B",
+          retroOpciones: {
+            A: "Es una marca de estilo de uso espontáneo; no equivale a español ni significa que la palabra sea incorrecta.",
+            C: "Es una marca de estilo de uso espontáneo; no equivale a español ni significa que la palabra sea incorrecta.",
+            D: "Es una marca de estilo de uso espontáneo; no equivale a español ni significa que la palabra sea incorrecta."
+          },
+          retroAcierto: "Es una marca de estilo de uso espontáneo; no equivale a español ni significa que la palabra sea incorrecta."
+        },
+        p7_1: {
+          clave: "A",
+          retroOpciones: {
+            B: "La explicación alude a la comunicación, no literalmente a una comida.",
+            C: "Son dificultades distintas; el elemento central es expresarse en otra lengua.",
+            D: "Son dificultades distintas; el elemento central es expresarse en otra lengua."
+          },
+          retroAcierto: "Exacto, la situación se relaciona con la comunicación en una lengua diferente de la propia."
+        },
+        p7_2: {
+          clave: "C",
+          retroOpciones: {
+            A: "La experiencia se puede expresar aunque no tenga un nombre específico.",
+            B: "A veces es preciso recurrir a una definición o explicación.",
+            D: "Las lenguas también pueden organizar sus significados de forma diferente."
+          },
+          retroAcierto: "Una explicación también permite comunicar una experiencia."
+        },
+        p9_1: {
+          clave: "B",
+          retroOpciones: {
+            A: "Un orden alfabético no es el propósito de esos textos.",
+            C: "Trabajan con voces que ya existen.",
+            D: "Se centran en información lingüística, aunque la autora adopte a veces un tono personal y humorístico."
+          },
+          retroAcierto: "Explican el origen de diversas voces a un público amplio."
+        },
+        p9_2: {
+          clave: "D",
+          retroOpciones: {
+            A: "La anécdota no demuestra por sí sola el origen exacto.",
+            B: "También importa la información etimológica documentada.",
+            C: "La difusión de una historia no garantiza su veracidad."
+          },
+          retroAcierto: "Una leyenda no tiene el mismo grado de certeza que un dato documentado. Podés consultar también <a href="https://dle.rae.es/s%C3%A1ndwich" target="_blank" rel="noopener noreferrer">la entrada «sándwich» en el DLE</a>."
+        },
+        p9_3: {
+          clave: "A",
+          retroOpciones: {
+            B: "Revisá cómo organiza la información una entrada de diccionario frente a un texto de divulgación.",
+            C: "Revisá cómo organiza la información una entrada de diccionario frente a un texto de divulgación.",
+            D: "Revisá cómo organiza la información una entrada de diccionario frente a un texto de divulgación."
+          },
+          retroAcierto: "Una entrada lexicográfica organiza información de manera condensada mediante convenciones; un artículo de divulgación selecciona, explica y conecta esos datos para que un lector pueda comprenderlos."
+        },
+        p9_4: {
+          clave: "C",
+          retroOpciones: {
+            A: "El artículo desarrolla los datos en un texto.",
+            B: "La explicación se apoya en información lingüística, no en preferencias personales.",
+            D: "El propósito es explicar el origen."
+          },
+          retroAcierto: "La autora desarrolla la procedencia y el significado de la voz quechua y su vínculo con el uso actual."
+        }
+      };
+
+      function renderizar() {
+        const vista = document.getElementById("vista-activa");
+        actualizarCromado();
+
+        switch (estado.pantallaActual) {
+          case "inicio":
+            vista.innerHTML = renderInicio();
+            break;
+          case "1":
+            vista.innerHTML = renderAct1();
+            break;
+          case "2":
+            vista.innerHTML = renderAct2();
+            break;
+          case "3":
+            vista.innerHTML = renderAct3();
+            break;
+          case "4":
+            vista.innerHTML = renderAct4();
+            break;
+          case "5":
+            vista.innerHTML = renderAct5();
+            break;
+          case "6":
+            vista.innerHTML = renderAct6();
+            break;
+          case "7":
+            vista.innerHTML = renderAct7();
+            break;
+          case "8":
+            vista.innerHTML = renderAct8();
+            break;
+          case "9":
+            vista.innerHTML = renderAct9();
+            break;
+          case "cierre":
+            vista.innerHTML = renderCierre();
+            break;
+          default:
+            vista.innerHTML = renderInicio();
+        }
+
+        enlazarEventosPantalla();
+      }
+
+      function irA(pantalla) {
+        if (!PANTALLAS.includes(pantalla)) return;
+        estado.pantallaActual = pantalla;
+        renderizar();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      document.getElementById("btn-inicio").addEventListener("click", () => irA("inicio"));
+
+      document.getElementById("btn-anterior").addEventListener("click", () => {
+        const idx = PANTALLAS.indexOf(estado.pantallaActual);
+        if (idx > 0) irA(PANTALLAS[idx - 1]);
+      });
+
+      document.getElementById("btn-siguiente").addEventListener("click", () => {
+        const idx = PANTALLAS.indexOf(estado.pantallaActual);
+        if (idx < PANTALLAS.length - 1) irA(PANTALLAS[idx + 1]);
+      });
+
+      document.getElementById("selector-pantalla").addEventListener("change", (e) => {
+        irA(e.target.value);
+      });
+
+      document.getElementById("btn-reiniciar").addEventListener("click", () => {
+        const msg = tieneEscritosSinGuardar()
+          ? "¿Querés reiniciar el recorrido? Tenés escritos en esta sesión que podrían perderse si no los copiaste o guardaste."
+          : "¿Querés reiniciar el recorrido y borrar las respuestas de esta sesión?";
+        if (window.confirm(msg)) {
+          window.location.reload();
+        }
+      });
+
+      window.addEventListener("beforeunload", (e) => {
+        if (tieneEscritosSinGuardar()) {
+          e.preventDefault();
+          e.returnValue = "";
+        }
+      });
+
+      renderizar();
+    })();
+  </script>
+</body>
+</html>
